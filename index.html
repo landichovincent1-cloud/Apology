@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8dde1">
+  <!-- Keeps this personal page out of search results if you put it online. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Things I Should've Said</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts. If they can't load (offline), the fallbacks in style.css are used. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!--
+    All visible wording lives in script.js (the CONTENT object at the top).
+    Elements with data-text="..." are filled in from there.
+  -->
+
+  <noscript>
+    <p class="noscript">This letter needs JavaScript to open. Please turn it on and reload the page.</p>
+  </noscript>
+
+  <!-- Sound on / off -->
+  <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="true" aria-label="Sound effects">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 9.5h3.5L12 5.5v13l-4.500-4H4z"/>
+      <path class="sound-on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>
+      <path class="sound-off" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/>
+    </svg>
+  </button>
+
+  <main>
+    <!-- ===== Screen 1: Welcome (also used for the ending) ===== -->
+    <section class="screen welcome is-active" data-screen="welcome">
+      <header class="welcome-header">
+        <h1 id="welcome-title" tabindex="-1" data-text="welcome.title"></h1>
+        <p class="subtitle" id="welcome-subtitle" data-text="welcome.subtitle"></p>
+      </header>
+
+      <div class="envelope-stage">
+        <img class="deco deco-star" src="assets/star.svg" alt="">
+        <img class="deco deco-squiggle" src="assets/squiggle.svg" alt="">
+
+        <button type="button" class="envelope" id="envelope" aria-label="Open the envelope">
+          <span class="env-back"></span>
+          <span class="env-letter">
+            <span class="env-letter-note" data-text="welcome.peek"></span>
+          </span>
+          <span class="env-front">
+            <span class="env-side env-left"></span>
+            <span class="env-side env-right"></span>
+            <span class="env-side env-bottom"></span>
+            <span class="env-address" data-text="welcome.address"></span>
+          </span>
+          <span class="env-flap"></span>
+          <span class="env-seal"><img src="assets/star.svg" alt=""></span>
+        </button>
+      </div>
+
+      <p class="hint" id="welcome-hint" data-text="welcome.hint"></p>
+    </section>
+
+    <!-- ===== Screen 2: The letter ===== -->
+    <section class="screen letter-screen" data-screen="letter" hidden>
+      <article class="paper letter" id="letter">
+        <span class="tape tape-top"></span>
+        <h2 class="sr-only" tabindex="-1">The letter</h2>
+        <div class="letter-body" id="letter-body" aria-live="polite"></div>
+      </article>
+      <!-- A real button so keyboard users can reveal the text too. -->
+      <button type="button" class="hint hint-button" id="letter-hint"></button>
+    </section>
+
+    <!-- ===== Screen 3: Interactive scrapbook ===== -->
+    <section class="screen desk" data-screen="desk" hidden>
+      <header class="desk-header">
+        <h2 tabindex="-1" data-text="desk.title"></h2>
+        <p class="subtitle" data-text="desk.subtitle"></p>
+        <p class="progress" id="progress" aria-live="polite"></p>
+      </header>
+
+      <ul class="board" id="board"></ul>
+
+      <div class="extras">
+        <p class="extras-label" data-text="desk.extrasLabel"></p>
+        <ul class="extras-list" id="extras"></ul>
+      </div>
+
+      <div class="final-slot" id="final-slot">
+        <p class="final-waiting" id="final-waiting"></p>
+        <button type="button" class="final-envelope" id="final-envelope" hidden>
+          <span class="mini-envelope" aria-hidden="true"></span>
+          <span class="final-envelope-text">
+            <strong data-text="desk.finalTitle"></strong>
+            <span data-text="desk.finalHint"></span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== Screen 4: Final apology ===== -->
+    <section class="screen final" data-screen="final" hidden>
+      <article class="paper final-letter">
+        <img class="clip" src="assets/paperclip.svg" alt="">
+        <h2 tabindex="-1" data-text="final.title"></h2>
+        <div id="final-body"></div>
+        <p class="signature" id="signature"></p>
+      </article>
+
+      <button type="button" class="seal-up" id="seal-up">
+        <span class="mini-envelope" aria-hidden="true"></span>
+        <span data-text="final.sealHint"></span>
+      </button>
+    </section>
+  </main>
+
+  <!-- ===== Pop-up note (shared by every object on the desk) ===== -->
+  <dialog class="note-dialog" id="note-dialog" aria-labelledby="note-title">
+    <div class="note-sheet" id="note-sheet">
+      <span class="tape tape-top"></span>
+      <button type="button" class="note-x" id="note-x" aria-label="Close note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>
+      </button>
+      <div class="note-scroll" id="note-scroll">
+        <h3 id="note-title" tabindex="-1"></h3>
+        <div id="note-body"></div>
+        <button type="button" class="note-close" id="note-close" data-text="desk.closeNote"></button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

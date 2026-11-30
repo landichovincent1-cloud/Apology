@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 72" width="60" height="72">
+  <!-- perforated edge -->
+  <mask id="perf">
+    <rect width="60" height="72" fill="#fff"/>
+    <g fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 10">
+      <path d="M0 1h60M0 71h60M1 1v70M59 1v70"/>
+    </g>
+  </mask>
+  <rect width="60" height="72" fill="#e8a9b6" mask="url(#perf)"/>
+  <rect x="9" y="9" width="42" height="54" fill="#fdf5e9"/>
+  <!-- little hill, sun and sprig -->
+  <circle cx="39" cy="23" r="6" fill="#f2c27f"/>
+  <path d="M9 52c9-13 19-15 27-6 5-5 10-6 15-3v20H9z" fill="#d99aa6"/>
+  <path d="M21 46V28m0 8c-6 0-8-4-8-7 5 0 8 3 8 7m0-4c5 0 7-4 7-7-5 0-7 3-7 7" fill="none" stroke="#765548" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

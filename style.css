@@ -1,0 +1,738 @@
+/* ==========================================================================
+   Things I Should've Said - styles
+   Mobile first. Wider screens are adjusted at the bottom.
+   1. Colors, fonts and base
+   2. Shared pieces (paper, tape, hints, sound button)
+   3. Screens and welcome
+   4. Envelope
+   5. Letter
+   6. Scrapbook desk
+   7. Pop-up note
+   8. Final letter
+   9. Animations
+   10. Larger screens, short screens, reduced motion
+   ========================================================================== */
+
+/* ---------- 1. Colors, fonts and base ---------- */
+:root {
+  --blush: #f8dde1;
+  --pink: #f3c3cd;
+  --pink-mid: #ecb0bd;
+  --pink-deep: #dc95a5;
+  --cream: #fdf5e9;
+  --white: #fffdf9;
+  --rose: #964a5b;       /* muted rose, dark enough to read */
+  --brown: #53392f;      /* main text */
+  --brown-soft: #765548; /* secondary text */
+
+  --font-title: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "Lora", Georgia, "Times New Roman", serif;
+  --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+
+  --shadow-soft: 0 2px 4px rgb(83 57 47 / 0.08), 0 10px 24px rgb(83 57 47 / 0.12);
+  --shadow-small: 0 1px 2px rgb(83 57 47 / 0.12), 0 4px 10px rgb(83 57 47 / 0.1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--blush);
+}
+html.note-open { overflow: hidden; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--brown);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* Soft gradient plus paper grain, fixed behind everything */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    url("assets/paper-grain.svg"),
+    radial-gradient(120% 80% at 50% 0%, #fdeee9 0%, var(--blush) 55%, #f2cdd5 100%);
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+[tabindex="-1"]:focus { outline: none; }
+p { margin: 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+img { max-width: 100%; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible { outline: 3px solid var(--rose); outline-offset: 4px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.noscript { padding: 2rem; text-align: center; }
+
+/* ---------- 2. Shared pieces ---------- */
+.paper {
+  position: relative;
+  width: 100%;
+  background: url("assets/paper-grain.svg"), var(--cream);
+  border-radius: 6px;
+  box-shadow: var(--shadow-soft);
+}
+
+/* A strip of washi tape */
+.tape {
+  position: absolute;
+  width: 96px;
+  height: 26px;
+  background:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.35) 0 5px, transparent 5px 11px),
+    rgb(220 149 165 / 0.62);
+  clip-path: polygon(0 0, 100% 0, 96% 25%, 100% 50%, 96% 75%, 100% 100%, 0 100%, 4% 75%, 0 50%, 4% 25%);
+}
+.tape-top { top: -12px; left: 50%; transform: translateX(-50%) rotate(-3deg); }
+
+.hint {
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  line-height: 1.3;
+  color: var(--rose);
+  text-align: center;
+  transition: opacity 0.4s;
+}
+.hint.is-waiting { opacity: 0; }
+
+.hint-button { min-height: 48px; padding: 6px 20px; }
+
+.sound-toggle {
+  position: fixed;
+  z-index: 10;
+  top: calc(10px + env(safe-area-inset-top));
+  right: calc(10px + env(safe-area-inset-right));
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: var(--shadow-small);
+  color: var(--rose);
+}
+.sound-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sound-toggle .sound-off,
+.sound-toggle[aria-pressed="false"] .sound-on { display: none; }
+.sound-toggle[aria-pressed="false"] .sound-off { display: inline; }
+
+/* ---------- 3. Screens and welcome ---------- */
+main { width: 100%; }
+
+.screen {
+  width: 100%;
+  max-width: 560px;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding:
+    calc(68px + env(safe-area-inset-top))
+    calc(20px + env(safe-area-inset-right))
+    calc(32px + env(safe-area-inset-bottom))
+    calc(20px + env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.screen.is-active { opacity: 1; transform: none; }
+
+.subtitle { color: var(--brown-soft); font-style: italic; text-wrap: balance; }
+
+.welcome { justify-content: space-between; gap: 24px; }
+.welcome-header { text-align: center; }
+.welcome h1 { font-size: clamp(2rem, 9.5vw, 3rem); margin-bottom: 12px; }
+
+/* ---------- 4. Envelope ---------- */
+.envelope-stage {
+  --w: min(84vw, 360px, 62vh);
+  position: relative;
+  width: var(--w);
+  /* extra room above for the open flap and the rising letter */
+  padding-top: calc(var(--w) * 0.38);
+}
+
+.deco { position: absolute; pointer-events: none; }
+.deco-star { width: 34px; top: 6%; left: 2%; transform: rotate(-14deg); }
+.deco-squiggle { width: 76px; bottom: -34px; right: 4%; transform: rotate(-8deg); }
+
+.envelope {
+  position: relative;
+  display: block;
+  width: var(--w);
+  height: calc(var(--w) * 0.66);
+  perspective: 900px;
+  transform: rotate(-2deg);
+  transition: transform 0.5s ease;
+  animation: breathe 4.5s ease-in-out infinite;
+}
+.envelope:active { transform: rotate(0) scale(0.97); animation: none; }
+.envelope.is-unsealed { transform: rotate(0); animation: none; }
+
+.envelope > span,
+.env-front > span { position: absolute; display: block; }
+
+.env-back {
+  inset: 0;
+  z-index: 1;
+  border-radius: 8px;
+  background: var(--pink-deep);
+  box-shadow: 0 18px 34px rgb(83 57 47 / 0.22);
+}
+
+.env-letter {
+  z-index: 3;
+  left: 6%;
+  right: 6%;
+  top: 8%;
+  height: 84%;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(transparent 0 21px, rgb(150 74 91 / 0.16) 21px 22px),
+    var(--white);
+  box-shadow: 0 0 10px rgb(83 57 47 / 0.14);
+  text-align: center;
+  transition: transform 0.9s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+.env-letter-note {
+  display: block;
+  padding-top: 7%;
+  font-family: var(--font-hand);
+  font-size: calc(var(--w) * 0.08);
+  color: var(--rose);
+}
+
+.env-front { inset: 0; z-index: 4; pointer-events: none; border-radius: 8px; overflow: hidden; }
+.env-side { inset: 0; }
+.env-left  { background: var(--pink-mid); clip-path: polygon(0 0, 52% 53%, 0 100%); }
+.env-right { background: var(--pink-mid); clip-path: polygon(100% 0, 48% 53%, 100% 100%); }
+.env-bottom {
+  background: linear-gradient(to top, var(--pink) 30%, #f6cdd6);
+  clip-path: polygon(0 100%, 47% 47%, 50% 45.500%, 53% 47%, 100% 100%);
+}
+.env-address {
+  left: 0;
+  right: 0;
+  bottom: 8%;
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: calc(var(--w) * 0.095);
+  line-height: 1;
+  color: var(--brown);
+}
+
+.env-flap {
+  z-index: 5;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  background: linear-gradient(to bottom, #f0bac5, #f7d1d8);
+  clip-path: polygon(0 0, 100% 0, 54% 95%, 50% 100%, 46% 95%);
+  transform-origin: 50% 0;
+  transition: transform 0.7s ease-in-out;
+}
+
+.envelope > .env-seal {
+  z-index: 6;
+  top: 60%;
+  left: 50%;
+  width: calc(var(--w) * 0.18);
+  height: calc(var(--w) * 0.18);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 2px dashed var(--pink-deep);
+  box-shadow: var(--shadow-small);
+  transform: translate(-50%, -50%) rotate(-10deg);
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+.env-seal img { width: 58%; }
+
+/* Animation states */
+.envelope.is-unsealed .env-seal { opacity: 0; transform: translate(-50%, -80%) rotate(25deg) scale(1.35); }
+.envelope.is-open .env-flap { transform: rotateX(180deg); }
+.envelope.is-flap-back .env-flap { z-index: 2; background: #e6a2b1; }
+.envelope.is-out .env-letter { transform: translateY(-44%); }
+.envelope.no-motion,
+.envelope.no-motion * { transition: none !important; }
+
+/* ---------- 5. Letter ---------- */
+.letter-screen { justify-content: center; gap: 18px; cursor: pointer; }
+
+.letter {
+  min-height: 62vh;
+  min-height: 62svh;
+  padding: 44px 26px 36px;
+  transform-origin: 50% 0;
+  animation: unfold 0.8s ease both;
+  /* ruled-paper margin line */
+  background:
+    linear-gradient(90deg, transparent 14px, rgb(220 149 165 / 0.45) 14px 15px, transparent 15px),
+    url("assets/paper-grain.svg"),
+    var(--cream);
+}
+.letter.is-folding { animation: fold-away 0.5s ease-in forwards; }
+.letter-body p + p { margin-top: 1.1em; }
+.letter-body .greeting { font-family: var(--font-hand); font-size: 2rem; line-height: 1.2; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- 6. Scrapbook desk ---------- */
+.desk { max-width: 620px; gap: 30px; }
+.desk-header { text-align: center; }
+.desk h2 { font-size: clamp(1.7rem, 7.5vw, 2.25rem); margin-bottom: 6px; }
+
+.progress {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 2px 16px;
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  background: var(--white);
+  border-radius: 20px;
+  box-shadow: var(--shadow-small);
+  color: var(--rose);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 18px;
+  width: 100%;
+}
+.board-item { display: flex; }
+.board-item:nth-child(even) { translate: 0 12px; }
+
+.desk.is-active .board-item,
+.desk.is-active .extra-item {
+  animation: drop-in 0.55s cubic-bezier(0.25, 1.2, 0.5, 1) backwards;
+  animation-delay: calc(var(--i) * 90ms + 150ms);
+}
+
+/* Base for every object; each style below changes its look */
+.object {
+  position: relative;
+  width: 100%;
+  min-height: 142px;
+  padding: 22px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  rotate: var(--tilt, 0deg);
+  box-shadow: var(--shadow-small);
+  transition: scale 0.15s ease;
+}
+.object:active, .extra:active, .final-envelope:active, .seal-up:active, .note-close:active { scale: 0.95; }
+.object-label {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-hand);
+  font-size: clamp(1.4rem, 6.4vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
+}
+.object-decor { position: absolute; pointer-events: none; }
+
+/* Sticky note */
+.object-sticky {
+  --tilt: -3deg;
+  background: linear-gradient(170deg, #fbe0a9 0 8%, #fdebc4 30%);
+  border-radius: 2px 2px 18px 2px;
+}
+.object-sticky .object-decor {
+  top: -10px; left: 50%; width: 62px; height: 22px; margin-left: -31px;
+  background: rgb(220 149 165 / 0.65);
+  transform: rotate(4deg);
+}
+
+/* Small envelope */
+.object-envelope { --tilt: 2.500deg; background: var(--pink); border-radius: 8px; padding-top: 54px; }
+.object-envelope .object-decor {
+  inset: 0 0 auto; height: 50%;
+  background: #f8d5dc;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: brightness(0.97);
+}
+
+/* Folded paper */
+.object-folded {
+  --tilt: 1.500deg;
+  background:
+    linear-gradient(transparent 49.500%, rgb(83 57 47 / 0.09) 49.500% 50.500%, rgb(255 255 255 / 0.7) 50.500% 52%, transparent 52%),
+    linear-gradient(225deg, transparent 22px, var(--white) 22px);
+  box-shadow: none;
+  filter: drop-shadow(0 3px 6px rgb(83 57 47 / 0.18));
+}
+.object-folded .object-decor {
+  top: 0; right: 0; width: 31px; height: 31px;
+  background: linear-gradient(225deg, transparent 50%, #efdccb 50%);
+  border-bottom-left-radius: 6px;
+}
+
+/* Journal page */
+.object-journal {
+  --tilt: -2deg;
+  padding-left: 26px;
+  border-radius: 4px 10px 10px 4px;
+  background:
+    linear-gradient(90deg, transparent 22px, rgb(220 149 165 / 0.6) 22px 23px, transparent 23px),
+    repeating-linear-gradient(transparent 0 19px, rgb(118 85 72 / 0.14) 19px 20px),
+    var(--cream);
+}
+.object-journal .object-decor {
+  top: 8px; bottom: 8px; left: 5px; width: 10px;
+  background: radial-gradient(circle, #b99a8c 0 3.500px, transparent 4px) 0 0 / 10px 21px repeat-y;
+}
+
+/* Card with a postage stamp */
+.object-stamped {
+  --tilt: 2deg;
+  padding-top: 48px;
+  background: var(--white);
+  border-radius: 6px;
+  border: 6px solid var(--white);
+  outline: 1.500px dashed var(--pink-deep);
+  outline-offset: -5px;
+}
+.object-stamped .object-decor {
+  top: 2px; right: 4px; width: 42px; height: 50px;
+  background: url("assets/stamp.svg") center / contain no-repeat;
+  rotate: 6deg;
+}
+
+/* Card held with a paper clip */
+.object-clipped {
+  --tilt: -1.500deg;
+  background: #f9e6e4;
+  border-radius: 6px;
+  padding-top: 30px;
+}
+.object-clipped .object-decor {
+  top: -16px; left: 16px; width: 24px; height: 62px;
+  background: url("assets/paperclip.svg") center / contain no-repeat;
+  rotate: -8deg;
+}
+
+/* Opened objects: faded slightly and marked with a rubber stamp */
+.object.is-read { box-shadow: 0 1px 3px rgb(83 57 47 / 0.14); }
+.object.is-read .object-label { opacity: 0.78; }
+.read-mark {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  right: -6px;
+  bottom: -8px;
+  padding: 0 10px;
+  font-family: var(--font-title);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+  color: var(--rose);
+  background: var(--white);
+  border: 2px solid var(--rose);
+  border-radius: 20px;
+  rotate: -10deg;
+}
+.read-mark::before { content: "✓ "; }
+.is-read .read-mark { display: block; animation: stamp-in 0.45s cubic-bezier(0.3, 1.4, 0.5, 1); }
+/* the folded paper's drop shadow already follows its cut corner */
+.object-folded.is-read { box-shadow: none; }
+
+.object.is-tapped, .extra.is-tapped, .final-envelope.is-tapped { animation: wiggle 0.4s ease; }
+
+/* Optional odds and ends */
+.extras { width: 100%; margin-top: 8px; text-align: center; }
+.extras-label { font-family: var(--font-hand); font-size: 1.25rem; color: var(--brown-soft); }
+.extras-list { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 22px; margin-top: 6px; }
+.extra {
+  position: relative;
+  min-width: 80px;
+  min-height: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 8px;
+  transition: scale 0.15s ease;
+}
+.extra img { width: 48px; height: 52px; object-fit: contain; }
+.extra-label { font-family: var(--font-hand); font-size: 1.15rem; line-height: 1; }
+.extra .read-mark { right: -2px; top: 0; bottom: auto; padding: 0 6px; font-size: 0; }
+.extra .read-mark::before { content: "✓"; font-size: 0.75rem; }
+
+/* Where the last letter appears */
+.final-slot { width: 100%; min-height: 104px; display: grid; place-items: center; }
+.final-waiting {
+  width: 100%;
+  padding: 24px 18px;
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  line-height: 1.3;
+  color: var(--brown-soft);
+  border: 2px dashed var(--pink-deep);
+  border-radius: 12px;
+}
+.final-envelope {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px 18px;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+  transition: scale 0.15s ease;
+}
+.final-envelope.is-arriving { animation: arrive 0.9s cubic-bezier(0.25, 1.2, 0.5, 1) both; }
+.final-envelope-text { display: flex; flex-direction: column; text-align: left; }
+.final-envelope strong { font-family: var(--font-title); font-size: 1.3rem; }
+.final-envelope-text span { font-family: var(--font-hand); font-size: 1.35rem; color: var(--rose); line-height: 1.2; }
+
+/* A tiny closed envelope drawn in CSS */
+.mini-envelope {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 44px;
+  border-radius: 5px;
+  background: var(--pink);
+  box-shadow: var(--shadow-small);
+  rotate: -6deg;
+}
+.mini-envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 35%;
+  background: var(--pink-mid);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* ---------- 7. Pop-up note ---------- */
+.note-dialog {
+  width: min(92vw, 440px);
+  max-width: none;
+  max-height: none;
+  padding: 18px 0 0; /* room for the tape */
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+}
+.note-dialog::backdrop { background: rgb(83 57 47 / 0.46); animation: fade-in 0.35s ease; }
+
+.note-sheet {
+  position: relative;
+  border-radius: 8px;
+  background: url("assets/paper-grain.svg"), var(--cream);
+  box-shadow: 0 24px 50px rgb(40 24 18 / 0.35);
+  transform-origin: 50% 0;
+  animation: unfold 0.55s cubic-bezier(0.25, 1, 0.4, 1) both;
+}
+/* The pop-up matches the object that was tapped */
+.note-sheet[data-style="sticky"]   { background-color: #fdedc8; }
+.note-sheet[data-style="envelope"] { background-color: #fbe3e6; }
+.note-sheet[data-style="folded"],
+.note-sheet[data-style="stamped"]  { background-color: var(--white); }
+.note-sheet[data-style="clipped"]  { background-color: #fbebe8; }
+.note-sheet[data-style="journal"] {
+  background:
+    linear-gradient(90deg, transparent 13px, rgb(220 149 165 / 0.6) 13px 14px, transparent 14px),
+    url("assets/paper-grain.svg"),
+    var(--cream);
+}
+
+.note-scroll {
+  max-height: calc(88vh - 18px);
+  max-height: calc(88dvh - 18px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 52px 26px 24px;
+}
+.note-scroll h3 { font-size: 1.55rem; margin-bottom: 16px; }
+.note-scroll p + p { margin-top: 0.95em; }
+
+.note-x {
+  position: absolute;
+  z-index: 2;
+  top: 6px;
+  right: 6px;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  color: var(--rose);
+}
+.note-x svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+.note-close {
+  display: block;
+  min-height: 48px;
+  margin: 22px auto 0;
+  padding: 6px 28px;
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  color: var(--rose);
+  background: var(--white);
+  border: 1.500px dashed var(--pink-deep);
+  border-radius: 30px;
+}
+
+.note-dialog.is-closing .note-sheet { animation: fold-away 0.32s ease-in forwards; }
+.note-dialog.is-closing::backdrop { opacity: 0; transition: opacity 0.3s; }
+
+.fade-line { animation: text-in 0.9s ease var(--delay, 0ms) both; }
+
+/* ---------- 8. Final letter ---------- */
+.final { gap: 34px; }
+.final-letter { margin-top: 10px; padding: 52px 28px 40px; }
+.final-letter h2 { font-size: clamp(1.7rem, 7.5vw, 2.2rem); margin-bottom: 22px; }
+.final-letter p + p { margin-top: 1.1em; }
+.final-letter .signature {
+  margin-top: 1.4em;
+  text-align: right;
+  font-family: var(--font-hand);
+  font-size: 2rem;
+}
+.clip { position: absolute; top: -22px; right: 26px; width: 30px; rotate: 9deg; }
+
+.seal-up {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding: 8px 6px;
+  text-align: left;
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  line-height: 1.2;
+  color: var(--rose);
+  transition: scale 0.15s ease;
+}
+
+/* ---------- 9. Animations ---------- */
+@keyframes breathe {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+@keyframes unfold {
+  from { opacity: 0; transform: perspective(900px) rotateX(-55deg) scale(0.9); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fold-away {
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: perspective(900px) rotateX(-40deg) scale(0.85); }
+}
+@keyframes drop-in {
+  from { opacity: 0; transform: translateY(-18px) rotate(-6deg) scale(1.08); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes wiggle {
+  30% { transform: rotate(4deg) scale(1.04); }
+  65% { transform: rotate(-3deg); }
+}
+@keyframes stamp-in {
+  from { opacity: 0; transform: scale(1.8); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(30px) rotate(-5deg) scale(0.9); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes text-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fade-in { from { opacity: 0; } }
+
+/* ---------- 10. Larger screens, short screens, reduced motion ---------- */
+@media (min-width: 600px) {
+  .board { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 26px; }
+  .object { min-height: 164px; }
+  .letter { padding: 56px 48px 48px; }
+  .final-letter { padding: 64px 52px 48px; }
+}
+
+/* Short phones, or phones where the browser bars take up room */
+@media (max-height: 640px) {
+  .welcome { gap: 14px; padding-bottom: calc(16px + env(safe-area-inset-bottom)); padding-top: calc(60px + env(safe-area-inset-top)); }
+  .welcome h1 { font-size: clamp(1.75rem, 8.5vw, 2.4rem); margin-bottom: 8px; }
+  .envelope-stage { --w: min(76vw, 360px, 47vh); }
+  .deco-squiggle { display: none; }
+}
+
+/* Phones held sideways */
+@media (max-height: 520px) {
+  .screen { padding-top: calc(24px + env(safe-area-inset-top)); }
+  .welcome { gap: 16px; }
+  .envelope-stage { --w: min(70vw, 300px, 70vh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
