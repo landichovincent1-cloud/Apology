@@ -182,7 +182,7 @@ const CONTENT = {
       "If you got this far, thank you. You didn't have to read any of it.",
       "I haven't always treated people the way I should have, and I'm sorry for the times that included you.",
       "My jokes, my awkwardness, the way I brush things off: they might explain some of it, but they don't excuse it.",
-      "Your friendship matters to me. I should be able to say that without making it weird, so there it is.",
+      "Your presence matters, just as much as everyone else's. I should be able to say that without making it weird, so there it is.",
       "You don't have to reply right away, or at all. I'm not looking for a quick “it's fine.” I just wanted to say this properly for once.",
       "I'll still be me, just with more sincerity in what I do. I hope you'll be able to see it.",
     ],
