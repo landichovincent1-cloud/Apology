@@ -41,7 +41,7 @@ const CONTENT = {
   letter: {
     greeting: "Hey",
     portions: [
-      "There are some things I've been meaning to tell you. Every time I try, it either comes out wrong or turns into a joke.",
+      "There are some things I've been meaning to tell you, and I didn't want them to come out wrong or turn into a joke.",
       "So I'm writing it down instead, where I can take my time with it.",
       "This isn't meant to be a big dramatic thing. It's just me trying to be honest, which I'm not always good at out loud.",
       "I left a few notes on the desk. Open them whenever you're ready.",
@@ -140,8 +140,8 @@ const CONTENT = {
       label: "From here on",
       title: "Moving forward",
       paragraphs: [
-        "I'm still learning. I won't get it right every time, and I'm not going to promise that I'll change overnight.",
-        "What I'm working on: saying things more clearly, trying to understand before I react, listening when that's what's needed, and being more mindful of what I say and do.",
+        "I'm not trying to become a different person. What I'm doing is adding more sincerity to my actions.",
+        "I'm still learning to say things clearly, understand before I react, listen when that's what's needed, and be more mindful of what I say and do.",
         "If I slip up, you can tell me. I'll try to hear it without turning it into a joke.",
       ],
     },
@@ -184,7 +184,7 @@ const CONTENT = {
       "My jokes, my awkwardness, the way I brush things off: they might explain some of it, but they don't excuse it.",
       "Your friendship matters to me. I should be able to say that without making it weird, so there it is.",
       "You don't have to reply right away, or at all. I'm not looking for a quick “it's fine.” I just wanted to say this properly for once.",
-      "I'll keep trying to do better, and I hope you'll be able to see it in what I do.",
+      "I'll still be me, just with more sincerity in what I do. I hope you'll be able to see it.",
     ],
     signOff: "— me",          // used when yourName is empty
     sealHint: "fold it back into the envelope",
