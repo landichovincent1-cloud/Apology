@@ -35,6 +35,9 @@ const CONTENT = {
     title: "Thank you for reading.",
     subtitle: "Really. It means a lot that you did.",
     hint: "tap the envelope to see the notes again",
+    // Link at the very end. Leave gameUrl as "" to hide it.
+    gameLabel: "play my Roblox game",
+    gameUrl: "https://www.roblox.com/share?code=9447e94735e28646bae90140d3eed3f1&type=ExperienceDetails&stamp=1796025830215",
   },
 
   // Screen 2. One tap reveals one portion.
@@ -402,6 +405,7 @@ function setupEnvelope() {
     if (state.busy) return;
     state.busy = true;
     $("#welcome-hint").classList.add("is-waiting");
+    $("#game-link").classList.add("is-waiting");
     await openEnvelope();
     // First visit reads the letter; after the ending it goes back to the notes.
     if (state.finished) await showScreen("desk");
@@ -669,10 +673,18 @@ function setupFinal() {
       $("#welcome-hint").classList.add("is-waiting");
       envelope().setAttribute("aria-label", "Open the envelope to see the notes again");
       setEnvelopeOpen();
+      screen("welcome").classList.add("is-ending"); // slightly tighter layout
+      // Takes up its space now (still invisible) so nothing jumps later.
+      const gameLink = $("#game-link");
+      if (CONTENT.ending.gameUrl) {
+        gameLink.href = CONTENT.ending.gameUrl;
+        gameLink.hidden = false;
+      }
     });
     await wait(600);
     await closeEnvelope();
     $("#welcome-hint").classList.remove("is-waiting");
+    $("#game-link").classList.remove("is-waiting");
     state.busy = false;
   });
 }

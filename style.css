@@ -190,6 +190,34 @@ main { width: 100%; }
 .welcome-header { text-align: center; }
 .welcome h1 { font-size: clamp(2rem, 9.5vw, 3rem); margin-bottom: 12px; }
 
+/* Link on the ending screen */
+.game-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 6px 28px;
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  color: var(--rose);
+  background: var(--white);
+  border: 1.500px dashed var(--pink-deep);
+  border-radius: 30px;
+  box-shadow: var(--shadow-small);
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.4s, scale 0.15s;
+}
+.game-link:active { scale: 0.95; }
+.game-link:focus-visible { outline: 3px solid var(--rose); outline-offset: 4px; }
+.game-link.is-waiting { opacity: 0; visibility: hidden; }
+
+/* The ending has one more item, so the envelope shrinks a little to fit */
+.welcome.is-ending { gap: 14px; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+.welcome.is-ending .envelope-stage { --w: min(76vw, 340px, 44vh); }
+.welcome.is-ending .deco-squiggle { display: none; }
+
 /* ---------- 4. Envelope ---------- */
 .envelope-stage {
   --w: min(84vw, 360px, 62vh);
@@ -718,6 +746,9 @@ main { width: 100%; }
   .welcome h1 { font-size: clamp(1.75rem, 8.5vw, 2.4rem); margin-bottom: 8px; }
   .envelope-stage { --w: min(76vw, 360px, 47vh); }
   .deco-squiggle { display: none; }
+  .welcome.is-ending { gap: 8px; }
+  .welcome.is-ending .envelope-stage { --w: min(70vw, 340px, 37vh); }
+  .welcome.is-ending .hint { font-size: 1.25rem; }
 }
 
 /* Phones held sideways */
