@@ -35,7 +35,7 @@ const CONTENT = {
     title: "Thank you for reading.",
     subtitle: "Really. It means a lot that you did.",
     hint: "tap the envelope to see the notes again",
-    // Link at the very end. Leave gameUrl as "" to hide it.
+    // Link under the final letter and on the ending screen. Leave gameUrl as "" to hide both.
     gameLabel: "play my Roblox game",
     gameUrl: "https://www.roblox.com/share?code=9447e94735e28646bae90140d3eed3f1&type=ExperienceDetails&stamp=1796025830215",
   },
@@ -642,6 +642,12 @@ function setupFinal() {
     ? `— ${CONTENT.yourName.trim()}`
     : CONTENT.final.signOff;
 
+  const finalGameLink = $("#final-game-link");
+  if (CONTENT.ending.gameUrl) {
+    finalGameLink.href = CONTENT.ending.gameUrl;
+    finalGameLink.hidden = false;
+  }
+
   $("#final-envelope").addEventListener("click", async () => {
     if (state.busy) return;
     state.busy = true;
@@ -655,6 +661,9 @@ function setupFinal() {
       fillParagraphs($("#final-body"), lines, 500, 600);
       $("#signature").style.setProperty("--delay", `${500 + lines.length * 600}ms`);
       replayAnimation($("#signature"), "fade-line");
+      // The game link fades in last, after the signature.
+      finalGameLink.style.setProperty("--delay", `${1100 + lines.length * 600}ms`);
+      replayAnimation(finalGameLink, "fade-line");
     });
     state.busy = false;
   });
