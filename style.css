@@ -723,6 +723,35 @@ main { width: 100%; }
 .delivery .delivery-output { margin-top: 8px; }
 .delivery-privacy { margin-top: 14px; font-size: 0.85rem; line-height: 1.5; color: var(--text-soft); }
 
+/* Accept or reject: two buttons of the same size */
+.answer-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.answer-buttons button {
+  min-height: 56px;
+  padding: 6px 10px;
+  font-family: var(--font-hand);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--rose);
+  background: var(--white);
+  border: 2px solid var(--rose);
+  border-radius: 30px;
+  box-shadow: var(--shadow-small);
+  transition: scale 0.15s ease;
+}
+.answer-buttons .answer-yes { color: var(--white); background: var(--rose); }
+.answer-buttons button[aria-pressed="true"] { outline: 3px solid var(--rose); outline-offset: 3px; }
+.answer-buttons button[aria-pressed="false"]:has(~ [aria-pressed="true"]),
+.answer-buttons button[aria-pressed="true"] ~ button { opacity: 0.55; }
+.answer-buttons button:active { scale: 0.96; }
+.answer-form { display: flex; flex-direction: column; }
+.answer-reply { margin-top: 18px; }
+
+.after-yes { width: 100%; display: flex; flex-direction: column; gap: 34px; }
+
+/* Closing page */
+.closed { justify-content: center; gap: 20px; }
+.closed h2 { font-size: clamp(2.1rem, 10vw, 2.8rem); margin-bottom: 8px; }
+
 /* ---------- 9. Animations ---------- */
 @keyframes breathe {
   0%, 100% { translate: 0 0; }

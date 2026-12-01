@@ -22,7 +22,7 @@
 const CONTENT = {
   // Optional. Add her name or nickname and yours, between the quotes.
   herName: "",
-  yourName: "",
+  yourName: "Vincent",
 
   welcome: {
     title: "For My Girl",
@@ -146,7 +146,7 @@ const CONTENT = {
         "I avoid conflict as much as I can. When I hurt someone, I say sorry or give them a gift.",
         "When something isn't right, negative thoughts and feelings swallow me quickly, so I always keep a bright face.",
         "My social battery runs out fast, and I might go quiet when I'm sad.",
-        "I give more than expected, because I know how it feels to have no one to stand on.",
+        "I give people more than I expect to get back, because I know how it feels to have no one to stand on.",
       ],
     },
     {
@@ -221,15 +221,37 @@ const CONTENT = {
     title: "My love,",
     paragraphs: [
       "I didn't choose you because you look good.",
+      "I didn't fall for you because of your status or anything like that.",
       "I chose you because you're the one who stayed. Even after we argued, you didn't leave me. You understood me.",
       "That's the person I want to love: someone who can tell me when I'm wrong, who cares for me and supports me when I'm sad.",
       "Your voice is beautiful, and I enjoy singing and talking with you.",
       "I don't care what people think, even if they don't approve. I'm the one who loves you, not them.",
       "I hope you'll accept me as your someone in your life.",
+      "I want to be a part of your happiness.",
       "So, will you be mine? Forever and ever.",
     ],
     signOff: "— yours, always", // used when yourName is empty
     sealHint: "seal it with love",
+  },
+
+  // Her choice, right under the final letter. She sends it to you herself.
+  answer: {
+    title: "So, will you be mine?",
+    yes: "accept ♡",
+    no: "reject",
+    yesReply: "Thank you for your answer! You just made me really happy. Send it to me so I know.",
+    // The page she sees if she taps reject.
+    closedTitle: "Thanks for your answer.",
+    closedText: "Thank you for being honest with me. I'll respect your choice.",
+    undo: "I tapped that by mistake",
+    share: "send it to me",
+    copy: "copy my answer",
+    shared: "Ready! Pick our chat and press send.",
+    copied: "Copied! Now paste it in our chat and send it to me.",
+    manual: "Press and hold the text below to copy it, then send it to me.",
+    messageTitle: "My answer",
+    yesMessage: "Yes, I'll be yours ♡",
+    noMessage: "No, but thank you for asking me.",
   },
 
   // Questions for her, under the final letter. Every answer is optional.
@@ -762,6 +784,13 @@ function setupNoteDialog() {
 /* --------------------------------------------------------------------------
    8. Final letter
    -------------------------------------------------------------------------- */
+function fillFinalLetter() {
+  const lines = CONTENT.final.paragraphs;
+  fillParagraphs($("#final-body"), lines, 500, 600);
+  $("#signature").style.setProperty("--delay", `${500 + lines.length * 600}ms`);
+  replayAnimation($("#signature"), "fade-line");
+}
+
 function setupFinal() {
   $("#signature").textContent = CONTENT.yourName.trim()
     ? `— ${CONTENT.yourName.trim()}`
@@ -778,12 +807,7 @@ function setupFinal() {
     replayAnimation($("#final-envelope"), "is-tapped");
     await wait(300);
 
-    const lines = CONTENT.final.paragraphs;
-    await showScreen("final", () => {
-      fillParagraphs($("#final-body"), lines, 500, 600);
-      $("#signature").style.setProperty("--delay", `${500 + lines.length * 600}ms`);
-      replayAnimation($("#signature"), "fade-line");
-    });
+    await showScreen("final", fillFinalLetter);
     state.busy = false;
   });
 
@@ -852,6 +876,74 @@ function setupSendForm(prefix, text, buildMessage) {
   });
 }
 
+// Remembers a rejection on this device, so the link stays closed when reopened.
+const closedStore = {
+  key: "for-my-girl-closed",
+  get() {
+    try { return localStorage.getItem(this.key) === "yes"; } catch { return false; }
+  },
+  set(closed) {
+    try {
+      if (closed) localStorage.setItem(this.key, "yes");
+      else localStorage.removeItem(this.key);
+    } catch {
+      /* private browsing can block storage; the closing page still shows */
+    }
+  },
+};
+
+// Puts the choice back to "not answered yet".
+function resetAnswer() {
+  ["yes", "no"].forEach((key) => $(`#answer-${key}`).setAttribute("aria-pressed", "false"));
+  $("#answer-form").hidden = true;
+  $("#after-yes").hidden = true;
+}
+
+function setupAnswer() {
+  const text = CONTENT.answer;
+
+  // Accept: show the reply, then the questions and the delivery form.
+  $("#answer-yes").addEventListener("click", () => {
+    if (state.busy) return;
+    $("#answer-yes").setAttribute("aria-pressed", "true");
+    $("#answer-no").setAttribute("aria-pressed", "false");
+    $("#answer-reply").textContent = text.yesReply;
+    $("#answer-form").hidden = false;
+    $("#after-yes").hidden = false;
+    sound.chime();
+    burstHearts($("#answer-yes"));
+  });
+
+  // Reject: close the letter and thank her. Nothing else is asked.
+  $("#answer-no").addEventListener("click", async () => {
+    if (state.busy) return;
+    state.busy = true;
+    sound.tap();
+    closedStore.set(true);
+    await showScreen("closed", resetAnswer);
+    state.busy = false;
+  });
+
+  $("#answer-undo").addEventListener("click", async () => {
+    if (state.busy) return;
+    state.busy = true;
+    closedStore.set(false);
+    await showScreen("final", fillFinalLetter);
+    state.busy = false;
+  });
+
+  setupSendForm("answer", text, () => `${text.messageTitle}: ${text.yesMessage}`);
+  setupSendForm("closed", text, () => `${text.messageTitle}: ${text.noMessage}`);
+
+  // Already rejected on this device: open straight onto the closing page.
+  if (closedStore.get()) {
+    screen("welcome").hidden = true;
+    screen("welcome").classList.remove("is-active");
+    screen("closed").hidden = false;
+    screen("closed").classList.add("is-active");
+  }
+}
+
 function setupAbout() {
   const text = CONTENT.about;
 
@@ -913,5 +1005,6 @@ setupLetter();
 buildCatalogue();
 setupNoteDialog();
 setupFinal();
+setupAnswer();
 setupAbout();
 setupDelivery();

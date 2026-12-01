@@ -14,8 +14,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
 
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <!-- Raise the number after ?v= when you change these files, so browsers fetch the new copies. -->
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
   <!--
@@ -125,6 +126,25 @@
         <img class="final-flowers" src="assets/tulips.svg" alt="">
       </article>
 
+      <!-- Her answer to the question at the end of the letter. -->
+      <div class="paper delivery">
+        <h3 data-text="answer.title"></h3>
+        <div class="answer-buttons">
+          <button type="button" class="answer-yes" id="answer-yes" aria-pressed="false" data-text="answer.yes"></button>
+          <button type="button" class="answer-no" id="answer-no" aria-pressed="false" data-text="answer.no"></button>
+        </div>
+        <form class="answer-form" id="answer-form" hidden>
+          <p class="answer-reply" id="answer-reply" role="status"></p>
+          <button type="submit" class="delivery-send" data-text="answer.share"></button>
+          <button type="button" class="delivery-copy" id="answer-copy" data-text="answer.copy"></button>
+          <p class="delivery-status" id="answer-status" role="status"></p>
+          <textarea class="delivery-output" id="answer-output" rows="2" readonly hidden aria-label="Your answer"></textarea>
+        </form>
+      </div>
+
+      <!-- These two only appear after she taps accept. -->
+      <div class="after-yes" id="after-yes" hidden>
+
       <!-- Getting to know her. The questions are listed in script.js. -->
       <form class="paper delivery" id="about-form">
         <img src="assets/bear.svg" alt="">
@@ -164,10 +184,26 @@
         <p class="delivery-privacy" data-text="delivery.privacy"></p>
       </form>
 
+      </div>
+
       <button type="button" class="seal-up" id="seal-up">
         <span class="mini-envelope" aria-hidden="true"></span>
         <span data-text="final.sealHint"></span>
       </button>
+    </section>
+
+    <!-- ===== Closing page, shown after "reject" ===== -->
+    <section class="screen closed" data-screen="closed" hidden>
+      <form class="paper delivery" id="closed-form">
+        <img src="assets/bear.svg" alt="">
+        <h2 tabindex="-1" data-text="answer.closedTitle"></h2>
+        <p data-text="answer.closedText"></p>
+        <button type="submit" class="delivery-send" data-text="answer.share"></button>
+        <button type="button" class="delivery-copy" id="closed-copy" data-text="answer.copy"></button>
+        <p class="delivery-status" id="closed-status" role="status"></p>
+        <textarea class="delivery-output" id="closed-output" rows="2" readonly hidden aria-label="Your answer"></textarea>
+      </form>
+      <button type="button" class="hint hint-button" id="answer-undo" data-text="answer.undo"></button>
     </section>
   </main>
 
