@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="120" height="140">
+  <!-- sitting bear hugging a heart -->
+  <ellipse cx="32" cy="122" rx="20" ry="15" fill="#c98f66"/><ellipse cx="32" cy="124" rx="9" ry="7" fill="#f3b9c4"/>
+  <ellipse cx="88" cy="122" rx="20" ry="15" fill="#c98f66"/><ellipse cx="88" cy="124" rx="9" ry="7" fill="#f3b9c4"/>
+  <ellipse cx="60" cy="98" rx="35" ry="36" fill="#d9a577"/>
+  <circle cx="29" cy="21" r="15" fill="#c98f66"/><circle cx="29" cy="21" r="8" fill="#f3b9c4"/>
+  <circle cx="91" cy="21" r="15" fill="#c98f66"/><circle cx="91" cy="21" r="8" fill="#f3b9c4"/>
+  <ellipse cx="60" cy="47" rx="39" ry="35" fill="#d9a577"/>
+  <ellipse cx="60" cy="58" rx="18" ry="14" fill="#fbeedd"/>
+  <ellipse cx="60" cy="52" rx="6" ry="4.500" fill="#5a3427"/>
+  <path d="M60 56v4m0 0c-2 4-5 4-7 1m7-1c2 4 5 4 7 1" fill="none" stroke="#5a3427" stroke-width="2" stroke-linecap="round"/>
+  <path d="M40 45q5-6 10 0M70 45q5-6 10 0" fill="none" stroke="#4a2a20" stroke-width="2.800" stroke-linecap="round"/>
+  <ellipse cx="34" cy="56" rx="6" ry="4" fill="#ee8fa3" opacity="0.6"/><ellipse cx="86" cy="56" rx="6" ry="4" fill="#ee8fa3" opacity="0.6"/>
+  <path d="M60 122C46 112 33 102 33 90c0-8 6-13 13-13 6 0 11 3 14 9 3-6 8-9 14-9 7 0 13 5 13 13 0 12-13 22-27 32z" fill="#d9486e"/>
+  <ellipse cx="45" cy="87" rx="5" ry="3.500" fill="#fff" opacity="0.55" transform="rotate(-35 45 87)"/>
+  <ellipse cx="29" cy="94" rx="11" ry="15" fill="#c98f66" transform="rotate(-28 29 94)"/>
+  <ellipse cx="91" cy="94" rx="11" ry="15" fill="#c98f66" transform="rotate(28 91 94)"/>
+</svg>

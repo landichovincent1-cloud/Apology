@@ -1,13 +1,13 @@
 /* ==========================================================================
-   Things I Should've Said
-   1. CONTENT  - every word on the site. Edit this part freely.
+   For My Girl
+   1. CONTENT  - every word and photo on the site. Edit this part freely.
    2. Helpers
-   3. Sound effects
+   3. Sound effects and floating hearts
    4. Screens
    5. Envelope
    6. Letter
-   7. Scrapbook and notes
-   8. Final letter
+   7. Catalogue and pop-up cards
+   8. Final letter and the forms for her
    9. Start
    ========================================================================== */
 
@@ -16,181 +16,263 @@
    - Each string inside a "paragraphs" or "portions" list is its own paragraph.
    - Keep the quotes and commas. If your text contains a double quote,
      use the curly ones “ ” so the code doesn't break.
+   - Photos live in assets/photos. To swap one, drop in a new file and
+     change its name here.
    -------------------------------------------------------------------------- */
 const CONTENT = {
-  // Optional. Add your friend's name and your own, between the quotes.
-  friendName: "Wayne",
-  yourName: "Kupal",
+  // Optional. Add her name or nickname and yours, between the quotes.
+  herName: "",
+  yourName: "",
 
   welcome: {
-    title: "Things I Should've Said",
-    subtitle: "Some things are easier to write than say.",
+    title: "For My Girl",
+    subtitle: "A little catalogue of why you're my favorite.",
     hint: "tap the envelope",
-    address: "for you",
-    peek: "okay, here goes…",
+    address: "to my love",
+    peek: "hi, pretty ♡",
   },
 
   // Shown after the final letter has been folded away.
   ending: {
-    title: "Thank you for reading.",
-    subtitle: "Really. It means a lot that you did.",
-    hint: "tap the envelope to see the notes again",
-    // Link under the final letter and on the ending screen. Leave gameUrl as "" to hide both.
-    gameLabel: "play my Roblox game",
-    gameUrl: "https://www.roblox.com/share?code=9447e94735e28646bae90140d3eed3f1&type=ExperienceDetails&stamp=1796025830215",
+    title: "I love you.",
+    subtitle: "Forever and ever.",
+    hint: "tap the envelope to see us again",
   },
 
   // Screen 2. One tap reveals one portion.
   letter: {
-    greeting: "Hey",
+    greeting: "Hi",
+    petName: "love", // used when herName is empty
     portions: [
-      "There are some things I've been meaning to tell you, and I didn't want them to come out wrong or turn into a joke.",
-      "So I'm writing it down instead, where I can take my time with it.",
-      "This isn't meant to be a big dramatic thing. It's just me trying to be honest, which I'm not always good at out loud.",
-      "I left a few notes on the desk. Open them whenever you're ready.",
+      "I never thought I would find someone again, after it failed the second time.",
+      "I didn't want to be pushy. Before, I gave everything and still got hurt.",
+      "This time I still give, but I also save a little for myself.",
+      "And then there was you. Here's our story, one page at a time.",
     ],
     hintStart: "tap the paper",
     hintMore: "tap to keep reading",
-    hintEnd: "tap once more to see the desk",
+    hintEnd: "tap to open our catalogue",
   },
 
-  desk: {
-    title: "Notes on the desk",
-    subtitle: "Tap any one. There's no right order.",
-    progress: "{read} of {total} notes opened",
-    progressDone: "You've opened all the notes.",
-    waitingOne: "One last letter appears after 1 more note.",
-    waitingMany: "One last letter appears after {left} more notes.",
+  catalogue: {
+    title: "The Catalogue of Us",
+    subtitle: "Tap any page. Our story starts at No. 01.",
+    progress: "{read} of {total} pages opened",
+    progressDone: "You've seen every page.",
+    waitingOne: "One last letter blooms after 1 more page.",
+    waitingMany: "One last letter blooms after {left} more pages.",
     finalTitle: "One last letter",
     finalHint: "tap to open it",
-    extrasLabel: "odds and ends (just for fun)",
-    closeNote: "fold it back up",
-    readMark: "read",
+    extrasLabel: "little gifts for you",
+    close: "close with a kiss",
+    readMark: "loved",
+    itemNumber: "No.",
   },
 
-  /* The notes on the desk.
-     style:     sticky | envelope | folded | journal | stamped | clipped
-     important: true  = must be opened before the final letter appears
-                false = optional                                           */
-  notes: [
+  /* The catalogue pages.
+     photo:     picture for the card. Leave it out for a drawing card and use "icon".
+     wide:      true = the card takes the full row
+     important: true = must be opened before the final letter appears         */
+  pages: [
     {
-      id: "jokes",
-      style: "sticky",
+      id: "met",
+      photo: "assets/photos/her.jpg",
+      focus: "50% 30%", // which part of the picture stays visible on the card
+      wide: true,
       important: true,
-      label: "Behind my jokes",
-      title: "Behind my jokes",
+      label: "November 11",
+      title: "November 11",
       paragraphs: [
-        "I joke about almost everything, even things that probably deserve a straight answer.",
-        "Sometimes it's because I really do want to make you laugh. That part is real.",
-        "But sometimes things get serious and I don't know how to respond. A joke feels safer than saying the wrong thing, or admitting I have no idea what to say.",
-        "I know that can look like I don't care. A lot of the time, I'm just stuck.",
+        "You came up to me in a karaoke game, and we sang for a while.",
+        "I wasn't looking for someone to care for or love back then.",
+        "I just wanted a player to jam with, to talk and sing with.",
       ],
     },
     {
-      id: "care",
-      style: "envelope",
+      id: "obby",
+      photo: "assets/photos/obby.jpg",
       important: true,
-      label: "How I show I care",
-      title: "My way of showing care",
+      label: "Our first obby",
+      title: "Our first obby",
       paragraphs: [
-        "I'm not good with words when something actually matters. They come out awkward, or they don't come out at all.",
-        "So I usually show it in other ways: being loyal, helping out, sticking around, giving what I can.",
-        "I also get that those things aren't always easy to notice. Sometimes people need to hear it, and I haven't been great at that.",
-        "So, in plain words: I do care.",
+        "After that, I invited you to play an obby with me.",
+        "We had so much fun that day.",
       ],
     },
     {
-      id: "wrong",
-      style: "folded",
+      id: "server",
+      photo: "assets/photos/bears.jpg",
       important: true,
-      label: "Where I went wrong",
-      title: "Where I went wrong",
+      label: "Just us two",
+      title: "Just the two of us",
       paragraphs: [
-        "I tend to be straightforward. But being straightforward doesn't automatically make me right.",
-        "Some things I've said were careless. Some of my jokes crossed a line, and I either didn't notice or kept going.",
-        "I may not have meant to hurt anyone. It still hurt, and that matters more than what I meant.",
+        "I wanted to invite you to my Discord server so you could get to know my friends.",
+        "But you were so shy and only wanted to talk with me.",
+        "So I made a new server, just for the two of us.",
       ],
     },
     {
-      id: "responsibility",
-      style: "journal",
+      id: "world",
+      photo: "assets/photos/summit.jpg",
       important: true,
-      label: "No excuses",
-      title: "Taking responsibility",
+      label: "My world",
+      title: "Welcome to my world",
       paragraphs: [
-        "“That's just how I am” isn't a good enough answer.",
-        "Maybe I've been misunderstood sometimes. That still doesn't excuse what I got wrong.",
-        "I don't want to hide behind a joke, an excuse, or a long explanation. What I said and did is on me.",
+        "Then I joined my game, and you joined too, out of curiosity.",
+        "So I gave you my usual welcome for friends: I walked you through it and explained everything in my world.",
+        "My friends were all busy, and I got kind of hooked on playing with you.",
       ],
     },
     {
-      id: "sorry",
-      style: "stamped",
+      id: "facts",
+      icon: "assets/bear.svg",
       important: true,
-      label: "The apology",
-      title: "I'm sorry",
+      label: "About me",
+      title: "The things you asked",
       paragraphs: [
-        "To you, and to anyone else I've hurt, disappointed, or made feel unimportant: I'm sorry.",
-        "You deserved more care than that.",
-        "I'm not asking you to say it's okay. I know an apology doesn't automatically fix everything.",
-        "Feel however you feel about it, and take whatever time you need.",
+        "You started asking me questions, so here are my answers.",
+        "Food: I eat anything that's edible, except seafood. It makes my tongue itch.",
+        "Favorite color: blue.",
+        "I'm half introvert and half extrovert, like you. The difference is that I'm more outgoing with people I know, because once I know them, I give them all my trust.",
       ],
     },
     {
-      id: "forward",
-      style: "clipped",
+      id: "smile",
+      icon: "assets/daisy.svg",
       important: true,
-      label: "From here on",
-      title: "Moving forward",
+      label: "Behind my smile",
+      title: "Behind my bright smile",
       paragraphs: [
-        "I'm not trying to become a different person. What I'm doing is adding more sincerity to my actions.",
-        "I'm still learning to say things clearly, understand before I react, listen when that's what's needed, and be more mindful of what I say and do.",
-        "If I slip up, you can tell me. I'll try to hear it without turning it into a joke.",
+        "I avoid conflict as much as I can. When I hurt someone, I say sorry or give them a gift.",
+        "When something isn't right, negative thoughts and feelings swallow me quickly, so I always keep a bright face.",
+        "My social battery runs out fast, and I might go quiet when I'm sad.",
+        "I give more than expected, because I know how it feels to have no one to stand on.",
+      ],
+    },
+    {
+      id: "me",
+      icon: "assets/bear-hug.svg",
+      important: true,
+      label: "That's me",
+      title: "That's me",
+      paragraphs: [
+        "I learned to stand my ground and accept however people see me, because everyone sees life differently.",
+        "I'm careful about who I get close to. I don't judge by looks. I get to know someone's personality first, because beauty is prettier on the inside.",
+        "I love making people laugh. Money can't buy the memories of the people you've given joy to.",
+        "I've been on my own, working through everyday life and learning to be happy without someone. I've also learned not to force anyone to love me, only to give my support, because I'm scared of making things worse.",
+      ],
+    },
+    {
+      id: "like",
+      photo: "assets/photos/bloom.jpg",
+      important: true,
+      label: "What I like",
+      title: "What I like about you",
+      paragraphs: [
+        "I like the way you teach me and correct me.",
+        "I like how you speak. It's unique, in your own way.",
+        "I like how you look strong outside and are still a soft girl inside.",
+        "You're so caring and loving at the same time.",
+      ],
+    },
+    {
+      id: "promise",
+      icon: "assets/tulips.svg",
+      important: true,
+      label: "My promise",
+      title: "My promise to you",
+      paragraphs: [
+        "I love how you trust me and open up to me. Bring me more of your problems. I'll listen.",
+        "I won't force anything. I won't get hurt or cry over it. I'll just accept what you choose.",
+        "I love you the way you are, and I don't want to change that.",
+        "I won't stop you from doing what you want. I'll support you, so that even if one day you lose me, you'll still be the same you.",
       ],
     },
   ],
 
-  // Small optional objects. Never required.
-  // icon: any image file in the assets folder.
+  // Small optional gifts. Never required.
   extras: [
     {
-      id: "stamp",
-      icon: "assets/stamp.svg",
-      label: "a stamp",
-      title: "Postage",
-      paragraphs: ["Cost of sending this: one slightly uncomfortable amount of honesty."],
+      id: "hug",
+      icon: "assets/bear.svg",
+      label: "a bear hug",
+      title: "One bear hug",
+      paragraphs: ["Redeemable anytime. No expiry date."],
     },
     {
-      id: "clip",
-      icon: "assets/paperclip.svg",
-      label: "a paper clip",
-      title: "A paper clip",
-      paragraphs: [
-        "This little thing holds it together better than I do in a serious conversation.",
-        "(Yes, a joke. I think this one's allowed.)",
-      ],
+      id: "flower",
+      icon: "assets/daisy.svg",
+      label: "a flower",
+      title: "A flower for you",
+      paragraphs: ["This one won't wilt."],
     },
     {
-      id: "doodle",
-      icon: "assets/flower.svg",
-      label: "a doodle",
-      title: "A doodle",
-      paragraphs: ["I tried to draw you something nice. This is what happened."],
+      id: "heart",
+      icon: "assets/heart.svg",
+      label: "my heart",
+      title: "My heart",
+      paragraphs: ["Please keep it. It was already yours."],
     },
   ],
 
   final: {
-    title: "One last thing",
+    photo: "assets/photos/her.jpg", // leave "" for no picture
+    photoCaption: "my girl ♡",
+    title: "My love,",
     paragraphs: [
-      "If you got this far, thank you. You didn't have to read any of it.",
-      "I haven't always treated people the way I should have, and I'm sorry for the times that included you.",
-      "My jokes, my awkwardness, the way I brush things off: they might explain some of it, but they don't excuse it.",
-      "Your presence matters, just as much as everyone else's. I should be able to say that without making it weird, so there it is.",
-      "You don't have to reply right away, or at all. I'm not looking for a quick “it's fine.” I just wanted to say this properly for once.",
-      "I'll still be me, just with more sincerity in what I do. I hope you'll be able to see it.",
+      "I didn't choose you because you look good.",
+      "I chose you because you're the one who stayed. Even after we argued, you didn't leave me. You understood me.",
+      "That's the person I want to love: someone who can tell me when I'm wrong, who cares for me and supports me when I'm sad.",
+      "Your voice is beautiful, and I enjoy singing and talking with you.",
+      "I don't care what people think, even if they don't approve. I'm the one who loves you, not them.",
+      "I hope you'll accept me as your someone in your life.",
+      "So, will you be mine? Forever and ever.",
     ],
-    signOff: "— me",          // used when yourName is empty
-    sealHint: "fold it back into the envelope",
+    signOff: "— yours, always", // used when yourName is empty
+    sealHint: "seal it with love",
+  },
+
+  // Questions for her, under the final letter. Every answer is optional.
+  about: {
+    title: "I want to know you more",
+    intro: "You know a lot about me now. Your turn! Answer whichever you like.",
+    questions: [
+      "Your favorite food",
+      "Your favorite color",
+      "A song you love to sing",
+      "What makes you happy?",
+      "When you're sad, how can I be there for you?",
+      "Anything else you want me to know?",
+    ],
+    share: "send it to me",
+    copy: "copy my answers",
+    privacy: "This website doesn't save or send your answers. Only the person you share them with gets them.",
+    empty: "Write at least one answer first.",
+    shared: "Ready! Pick our chat and press send.",
+    copied: "Copied! Now paste it in our chat and send it to me.",
+    manual: "Press and hold the text below to copy it, then send it to me.",
+    messageTitle: "Getting to know me",
+  },
+
+  // The delivery form under that. Nothing is saved or sent by the website:
+  // she shares or copies the details to you herself.
+  delivery: {
+    title: "A little delivery",
+    intro: "I'd like to order something for you. If you want it, fill this in and send it to me.",
+    name: "Full name",
+    street: "House no. and street (add a landmark if you like)",
+    barangay: "Barangay",
+    city: "City or municipality",
+    province: "Province",
+    zip: "ZIP code (optional)",
+    phone: "Mobile number (optional, for the courier)",
+    share: "send it to me",
+    copy: "copy my details",
+    privacy: "This website doesn't save or send your details. Only the person you share them with gets them.",
+    shared: "Ready! Pick our chat and press send.",
+    copied: "Copied! Now paste it in our chat and send it to me.",
+    manual: "Press and hold the text below to copy it, then send it to me.",
+    messageTitle: "My delivery details",
   },
 };
 
@@ -229,9 +311,9 @@ function fillParagraphs(container, paragraphs, startDelay, step) {
   );
 }
 
-// Remember opened notes if the page is refreshed (cleared when the tab closes).
+// Remember opened pages if the page is refreshed (cleared when the tab closes).
 const storage = {
-  key: "things-i-shouldve-said",
+  key: "for-my-girl",
   load() {
     try {
       return JSON.parse(sessionStorage.getItem(this.key)) || [];
@@ -252,11 +334,11 @@ const state = {
   read: new Set(storage.load()),
   busy: false,       // true while an animation is running, to ignore extra taps
   finished: false,   // true after the final letter has been sealed
-  finalShown: false, // true once the last envelope is visible on the desk
+  finalShown: false, // true once the last envelope is visible in the catalogue
 };
 
 /* --------------------------------------------------------------------------
-   3. Sound effects
+   3. Sound effects and floating hearts
    Generated in the browser, so there are no audio files and no music.
    Nothing plays until the visitor taps, and the corner button mutes it.
    -------------------------------------------------------------------------- */
@@ -318,6 +400,36 @@ const sound = {
   },
 };
 
+// Hearts that drift up behind the page.
+function setupFloatingHearts() {
+  if (reducedMotion.matches) return;
+  const hearts = Array.from({ length: 10 }, (_, i) => {
+    const heart = el("span", "floater", "♥");
+    heart.style.left = `${(i * 37 + 6) % 94}%`;
+    heart.style.fontSize = `${12 + ((i * 7) % 16)}px`;
+    heart.style.animationDuration = `${11 + ((i * 3) % 9)}s`;
+    heart.style.animationDelay = `${-i * 2.3}s`;
+    return heart;
+  });
+  $("#floaters").replaceChildren(...hearts);
+}
+
+// A few hearts popping out of whatever was just tapped.
+function burstHearts(target, parent = document.body) {
+  if (reducedMotion.matches) return;
+  const box = target.getBoundingClientRect();
+  for (let i = 0; i < 7; i++) {
+    const heart = el("span", "burst", "♥");
+    heart.setAttribute("aria-hidden", "true");
+    heart.style.left = `${box.left + box.width / 2}px`;
+    heart.style.top = `${box.top + box.height / 2}px`;
+    heart.style.setProperty("--x", `${(i - 3) * 22}px`);
+    heart.style.setProperty("--y", `${-50 - ((i * 29) % 50)}px`);
+    heart.addEventListener("animationend", () => heart.remove());
+    parent.append(heart);
+  }
+}
+
 function setupSoundToggle() {
   const button = $("#sound-toggle");
   button.addEventListener("click", () => {
@@ -365,6 +477,8 @@ const envelope = () => $("#envelope");
 async function openEnvelope() {
   const env = envelope();
   sound.tap();
+  burstHearts(env);
+  env.parentElement.classList.add("is-opened"); // the bear ducks away
   env.classList.add("is-unsealed");
   await wait(280);
   sound.paper(0.35);
@@ -388,6 +502,7 @@ async function closeEnvelope() {
   env.classList.remove("is-flap-back");
   await wait(400);
   env.classList.remove("is-unsealed");
+  env.parentElement.classList.remove("is-opened"); // the bear peeks again
   sound.tap();
   await wait(300);
 }
@@ -395,6 +510,7 @@ async function closeEnvelope() {
 // Jump straight to the opened state, without animating.
 function setEnvelopeOpen() {
   const env = envelope();
+  env.parentElement.classList.add("is-opened");
   env.classList.add("no-motion", "is-unsealed", "is-open", "is-flap-back", "is-out");
   void env.offsetWidth;
   env.classList.remove("no-motion");
@@ -405,10 +521,9 @@ function setupEnvelope() {
     if (state.busy) return;
     state.busy = true;
     $("#welcome-hint").classList.add("is-waiting");
-    $("#game-link").classList.add("is-waiting");
     await openEnvelope();
-    // First visit reads the letter; after the ending it goes back to the notes.
-    if (state.finished) await showScreen("desk");
+    // First visit reads the letter; after the ending it goes back to the catalogue.
+    if (state.finished) await showScreen("catalogue");
     else await showScreen("letter");
     state.busy = false;
   });
@@ -423,8 +538,8 @@ let lastReveal = 0;
 function setupLetter() {
   const body = $("#letter-body");
   const hint = $("#letter-hint");
-  const name = CONTENT.friendName.trim();
-  const greeting = name ? `${CONTENT.letter.greeting} ${name},` : `${CONTENT.letter.greeting},`;
+  const name = CONTENT.herName.trim() || CONTENT.letter.petName;
+  const greeting = `${CONTENT.letter.greeting} ${name},`;
   const portions = [greeting, ...CONTENT.letter.portions];
 
   // All paragraphs are placed up front (invisible) so the paper never jumps.
@@ -459,12 +574,12 @@ function setupLetter() {
       hint.textContent =
         portionsShown < lines.length ? CONTENT.letter.hintMore : CONTENT.letter.hintEnd;
     } else {
-      // Fold the letter away and move to the desk.
+      // Fold the letter away and move to the catalogue.
       state.busy = true;
       sound.paper(0.4);
       $("#letter").classList.add("is-folding");
       await wait(500);
-      await showScreen("desk");
+      await showScreen("catalogue");
       state.busy = false;
     }
   }
@@ -474,51 +589,55 @@ function setupLetter() {
 }
 
 /* --------------------------------------------------------------------------
-   7. Scrapbook and notes
+   7. Catalogue and pop-up cards
    -------------------------------------------------------------------------- */
-const importantNotes = () => CONTENT.notes.filter((note) => note.important);
-const notesLeft = () => importantNotes().filter((note) => !state.read.has(note.id)).length;
+const importantPages = () => CONTENT.pages.filter((page) => page.important);
+const pagesLeft = () => importantPages().filter((page) => !state.read.has(page.id)).length;
 
-// Builds one tappable object. Used for both the main notes and the extras.
-function createDeskObject(note, index, isExtra) {
-  const item = el("li", isExtra ? "extra-item" : "board-item");
+// Builds one tappable item. Used for both the catalogue pages and the gifts.
+function createItem(page, index, isExtra) {
+  const item = el("li", isExtra ? "extra-item" : `board-item${page.wide ? " is-wide" : ""}`);
   item.style.setProperty("--i", index);
 
-  const button = el("button", isExtra ? "extra" : `object object-${note.style}`);
+  const kind = page.photo ? "card-photo" : "card-drawing";
+  const button = el("button", isExtra ? "extra" : `card ${kind}`);
   button.type = "button";
-  button.dataset.id = note.id;
+  button.dataset.id = page.id;
+
+  const img = el("img");
+  img.src = page.photo || page.icon;
+  img.alt = "";
+  if (page.focus) img.style.objectPosition = page.focus;
 
   if (isExtra) {
-    const img = el("img");
-    img.src = note.icon;
-    img.alt = "";
-    button.append(img, el("span", "extra-label", note.label));
+    button.append(img, el("span", "extra-label", page.label));
   } else {
-    const decoration = el("span", "object-decor");
-    decoration.setAttribute("aria-hidden", "true");
-    button.append(decoration, el("span", "object-label", note.label));
+    const number = `${CONTENT.catalogue.itemNumber} ${String(index + 1).padStart(2, "0")}`;
+    const caption = el("span", "card-caption");
+    caption.append(el("span", "card-number", number), el("span", "card-label", page.label));
+    button.append(img, caption);
   }
 
-  button.append(el("span", "read-mark", CONTENT.desk.readMark));
-  button.classList.toggle("is-read", state.read.has(note.id));
-  button.addEventListener("click", () => openNote(note, button, isExtra));
+  button.append(el("span", "read-mark", CONTENT.catalogue.readMark));
+  button.classList.toggle("is-read", state.read.has(page.id));
+  button.addEventListener("click", () => openNote(page, button));
 
   item.append(button);
   return item;
 }
 
-function buildDesk() {
-  $("#board").replaceChildren(...CONTENT.notes.map((n, i) => createDeskObject(n, i, false)));
+function buildCatalogue() {
+  $("#board").replaceChildren(...CONTENT.pages.map((p, i) => createItem(p, i, false)));
   $("#extras").replaceChildren(
-    ...CONTENT.extras.map((n, i) => createDeskObject(n, CONTENT.notes.length + i, true))
+    ...CONTENT.extras.map((p, i) => createItem(p, CONTENT.pages.length + i, true))
   );
   updateProgress();
 }
 
 function updateProgress() {
-  const total = importantNotes().length;
-  const left = notesLeft();
-  const text = CONTENT.desk;
+  const total = importantPages().length;
+  const left = pagesLeft();
+  const text = CONTENT.catalogue;
 
   $("#progress").textContent =
     left === 0
@@ -544,6 +663,7 @@ function revealFinalEnvelope(announce) {
       behavior: reducedMotion.matches ? "auto" : "smooth",
       block: "center",
     });
+    setTimeout(() => burstHearts(button), 800);
   }
 }
 
@@ -552,7 +672,7 @@ let activeButton = null;
 let openedAt = 0;
 let closing = false;
 
-async function openNote(note, button, isExtra) {
+async function openNote(note, button) {
   const dialog = $("#note-dialog");
   if (state.busy || dialog.open) return;
   state.busy = true;
@@ -562,7 +682,10 @@ async function openNote(note, button, isExtra) {
   replayAnimation(button, "is-tapped");
   await wait(220);
 
-  $("#note-sheet").dataset.style = isExtra ? "extra" : note.style;
+  const image = $("#note-image");
+  image.src = note.photo || note.icon;
+  image.alt = note.photo ? note.title : "";
+  image.classList.toggle("is-drawing", !note.photo);
   $("#note-title").textContent = note.title;
   fillParagraphs($("#note-body"), note.paragraphs, 280, 320);
 
@@ -573,6 +696,8 @@ async function openNote(note, button, isExtra) {
   $("#note-title").focus({ preventScroll: true });
   openedAt = Date.now();
   sound.paper();
+  // The hearts go inside the dialog so they show on top of it.
+  burstHearts($("#note-title"), dialog);
 
   // Lets the phone's back gesture close the note instead of leaving the site.
   history.pushState({ note: note.id }, "");
@@ -606,7 +731,7 @@ async function onNoteClosed() {
   closing = false;
   state.busy = false;
 
-  if (wasWaiting && notesLeft() === 0) {
+  if (wasWaiting && pagesLeft() === 0) {
     // Wait a moment so the last "read" mark is seen first.
     await wait(500);
     revealFinalEnvelope(true);
@@ -642,11 +767,8 @@ function setupFinal() {
     ? `— ${CONTENT.yourName.trim()}`
     : CONTENT.final.signOff;
 
-  const finalGameLink = $("#final-game-link");
-  if (CONTENT.ending.gameUrl) {
-    finalGameLink.href = CONTENT.ending.gameUrl;
-    finalGameLink.hidden = false;
-  }
+  if (CONTENT.final.photo) $("#final-photo-img").src = CONTENT.final.photo;
+  $("#final-photo").hidden = !CONTENT.final.photo;
 
   $("#final-envelope").addEventListener("click", async () => {
     if (state.busy) return;
@@ -661,9 +783,6 @@ function setupFinal() {
       fillParagraphs($("#final-body"), lines, 500, 600);
       $("#signature").style.setProperty("--delay", `${500 + lines.length * 600}ms`);
       replayAnimation($("#signature"), "fade-line");
-      // The game link fades in last, after the signature.
-      finalGameLink.style.setProperty("--delay", `${1100 + lines.length * 600}ms`);
-      replayAnimation(finalGameLink, "fade-line");
     });
     state.busy = false;
   });
@@ -680,21 +799,98 @@ function setupFinal() {
       $("#welcome-subtitle").textContent = CONTENT.ending.subtitle;
       $("#welcome-hint").textContent = CONTENT.ending.hint;
       $("#welcome-hint").classList.add("is-waiting");
-      envelope().setAttribute("aria-label", "Open the envelope to see the notes again");
+      envelope().setAttribute("aria-label", "Open the envelope to see the catalogue again");
       setEnvelopeOpen();
-      screen("welcome").classList.add("is-ending"); // slightly tighter layout
-      // Takes up its space now (still invisible) so nothing jumps later.
-      const gameLink = $("#game-link");
-      if (CONTENT.ending.gameUrl) {
-        gameLink.href = CONTENT.ending.gameUrl;
-        gameLink.hidden = false;
-      }
     });
     await wait(600);
     await closeEnvelope();
     $("#welcome-hint").classList.remove("is-waiting");
-    $("#game-link").classList.remove("is-waiting");
     state.busy = false;
+  });
+}
+
+// She sends these herself. Nothing is stored or uploaded by this page.
+// Connects one form's buttons. buildMessage returns the text, or null if not ready.
+function setupSendForm(prefix, text, buildMessage) {
+  const status = $(`#${prefix}-status`);
+  const output = $(`#${prefix}-output`);
+
+  async function copy(message) {
+    try {
+      await navigator.clipboard.writeText(message);
+      status.textContent = text.copied;
+      output.hidden = true;
+    } catch {
+      // Some browsers block copying, so show the text to copy by hand.
+      status.textContent = text.manual;
+      output.value = message;
+      output.hidden = false;
+      output.select();
+    }
+  }
+
+  // "send it to me" opens the phone's share menu, or copies if there isn't one.
+  $(`#${prefix}-form`).addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const message = buildMessage();
+    if (!message) return;
+    sound.tap();
+    if (!navigator.share) return copy(message);
+    try {
+      await navigator.share({ text: message });
+      status.textContent = text.shared;
+    } catch (error) {
+      if (error.name !== "AbortError") await copy(message); // AbortError = she closed the menu
+    }
+  });
+
+  $(`#${prefix}-copy`).addEventListener("click", () => {
+    const message = buildMessage();
+    if (!message) return;
+    sound.tap();
+    copy(message);
+  });
+}
+
+function setupAbout() {
+  const text = CONTENT.about;
+
+  // One label and answer box for each question.
+  $("#about-fields").replaceChildren(
+    ...text.questions.flatMap((question, i) => {
+      const label = el("label", "", question);
+      label.htmlFor = `about-${i}`;
+      const box = el("textarea");
+      box.id = `about-${i}`;
+      box.rows = 2;
+      return [label, box];
+    })
+  );
+
+  setupSendForm("about", text, () => {
+    const answers = text.questions
+      .map((question, i) => [question, $(`#about-${i}`).value.trim()])
+      .filter(([, answer]) => answer);
+    $("#about-status").textContent = answers.length ? "" : text.empty;
+    if (!answers.length) return null;
+    return [text.messageTitle, ...answers.map(([question, answer]) => `${question}\n${answer}`)].join("\n\n");
+  });
+}
+
+function setupDelivery() {
+  const text = CONTENT.delivery;
+
+  // Returns the message to send, or null if a required box is still empty.
+  setupSendForm("delivery", text, () => {
+    const keys = ["name", "street", "barangay", "city", "province", "zip", "phone"];
+    const fields = keys.map((key) => {
+      const input = $(`#delivery-${key}`);
+      input.value = input.value.trim();
+      return { label: text[key].split(" (")[0], input };
+    });
+    if (!$("#delivery-form").reportValidity()) return null;
+    const filled = fields.filter((f) => f.input.value); // skip empty optional boxes
+    return [text.messageTitle, ...filled.map((f) => `${f.label}: ${f.input.value}`)].join("\n");
   });
 }
 
@@ -710,9 +906,12 @@ function fillStaticText() {
 }
 
 fillStaticText();
+setupFloatingHearts();
 setupSoundToggle();
 setupEnvelope();
 setupLetter();
-buildDesk();
+buildCatalogue();
 setupNoteDialog();
 setupFinal();
+setupAbout();
+setupDelivery();

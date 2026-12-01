@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f8dde1">
-  <!-- Keeps this personal page out of search results if you put it online. -->
-  <meta name="robots" content="noindex, nofollow">
-  <title>Things I Should've Said</title>
+  <meta name="theme-color" content="#fbd5df">
+  <!-- Asks search engines not to list this personal page. -->
+  <meta name="robots" content="noindex, nofollow, noimageindex">
+  <title>For My Girl</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
   <!-- Fonts. If they can't load (offline), the fallbacks in style.css are used. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
 
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <!--
-    All visible wording lives in script.js (the CONTENT object at the top).
+    All wording and photo choices live in script.js (the CONTENT object at the top).
     Elements with data-text="..." are filled in from there.
   -->
 
@@ -36,6 +36,9 @@
     </svg>
   </button>
 
+  <!-- Floating hearts are added here by script.js -->
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
+
   <main>
     <!-- ===== Screen 1: Welcome (also used for the ending) ===== -->
     <section class="screen welcome is-active" data-screen="welcome">
@@ -45,8 +48,7 @@
       </header>
 
       <div class="envelope-stage">
-        <img class="deco deco-star" src="assets/star.svg" alt="">
-        <img class="deco deco-squiggle" src="assets/squiggle.svg" alt="">
+        <img class="peek-bear" src="assets/bear-peek.svg" alt="">
 
         <button type="button" class="envelope" id="envelope" aria-label="Open the envelope">
           <span class="env-back"></span>
@@ -60,20 +62,21 @@
             <span class="env-address" data-text="welcome.address"></span>
           </span>
           <span class="env-flap"></span>
-          <span class="env-seal"><img src="assets/star.svg" alt=""></span>
+          <span class="env-seal"><img src="assets/heart.svg" alt=""></span>
         </button>
+
+        <img class="deco deco-tulips" src="assets/tulips.svg" alt="">
+        <img class="deco deco-daisy" src="assets/daisy.svg" alt="">
       </div>
 
       <p class="hint" id="welcome-hint" data-text="welcome.hint"></p>
-
-      <!-- Only shown on the ending screen. Edit the link and wording in script.js. -->
-      <a class="game-link is-waiting" id="game-link" target="_blank" rel="noopener noreferrer" data-text="ending.gameLabel" hidden></a>
     </section>
 
     <!-- ===== Screen 2: The letter ===== -->
     <section class="screen letter-screen" data-screen="letter" hidden>
       <article class="paper letter" id="letter">
-        <span class="tape tape-top"></span>
+        <img class="corner corner-bear" src="assets/bear.svg" alt="">
+        <img class="corner corner-daisy" src="assets/daisy.svg" alt="">
         <h2 class="sr-only" tabindex="-1">The letter</h2>
         <div class="letter-body" id="letter-body" aria-live="polite"></div>
       </article>
@@ -81,18 +84,19 @@
       <button type="button" class="hint hint-button" id="letter-hint"></button>
     </section>
 
-    <!-- ===== Screen 3: Interactive scrapbook ===== -->
-    <section class="screen desk" data-screen="desk" hidden>
-      <header class="desk-header">
-        <h2 tabindex="-1" data-text="desk.title"></h2>
-        <p class="subtitle" data-text="desk.subtitle"></p>
+    <!-- ===== Screen 3: The catalogue ===== -->
+    <section class="screen catalogue" data-screen="catalogue" hidden>
+      <header class="catalogue-header">
+        <img src="assets/bear.svg" alt="">
+        <h2 tabindex="-1" data-text="catalogue.title"></h2>
+        <p class="subtitle" data-text="catalogue.subtitle"></p>
         <p class="progress" id="progress" aria-live="polite"></p>
       </header>
 
       <ul class="board" id="board"></ul>
 
       <div class="extras">
-        <p class="extras-label" data-text="desk.extrasLabel"></p>
+        <p class="extras-label" data-text="catalogue.extrasLabel"></p>
         <ul class="extras-list" id="extras"></ul>
       </div>
 
@@ -101,24 +105,64 @@
         <button type="button" class="final-envelope" id="final-envelope" hidden>
           <span class="mini-envelope" aria-hidden="true"></span>
           <span class="final-envelope-text">
-            <strong data-text="desk.finalTitle"></strong>
-            <span data-text="desk.finalHint"></span>
+            <strong data-text="catalogue.finalTitle"></strong>
+            <span data-text="catalogue.finalHint"></span>
           </span>
         </button>
       </div>
     </section>
 
-    <!-- ===== Screen 4: Final apology ===== -->
+    <!-- ===== Screen 4: Final love letter ===== -->
     <section class="screen final" data-screen="final" hidden>
       <article class="paper final-letter">
-        <img class="clip" src="assets/paperclip.svg" alt="">
+        <figure class="polaroid" id="final-photo">
+          <img id="final-photo-img" alt="">
+          <figcaption data-text="final.photoCaption"></figcaption>
+        </figure>
         <h2 tabindex="-1" data-text="final.title"></h2>
         <div id="final-body"></div>
         <p class="signature" id="signature"></p>
+        <img class="final-flowers" src="assets/tulips.svg" alt="">
       </article>
 
-      <!-- Same link as on the ending screen. -->
-      <a class="game-link" id="final-game-link" target="_blank" rel="noopener noreferrer" data-text="ending.gameLabel" hidden></a>
+      <!-- Getting to know her. The questions are listed in script.js. -->
+      <form class="paper delivery" id="about-form">
+        <img src="assets/bear.svg" alt="">
+        <h3 data-text="about.title"></h3>
+        <p data-text="about.intro"></p>
+        <div class="about-fields" id="about-fields"></div>
+        <button type="submit" class="delivery-send" data-text="about.share"></button>
+        <button type="button" class="delivery-copy" id="about-copy" data-text="about.copy"></button>
+        <p class="delivery-status" id="about-status" role="status"></p>
+        <textarea class="delivery-output" id="about-output" rows="6" readonly hidden aria-label="Your answers"></textarea>
+        <p class="delivery-privacy" data-text="about.privacy"></p>
+      </form>
+
+      <!-- Delivery details. The inputs have no "name" on purpose, so nothing can be submitted anywhere. -->
+      <form class="paper delivery" id="delivery-form" autocomplete="on">
+        <img src="assets/bear-hug.svg" alt="">
+        <h3 data-text="delivery.title"></h3>
+        <p data-text="delivery.intro"></p>
+        <label for="delivery-name" data-text="delivery.name"></label>
+        <input id="delivery-name" type="text" autocomplete="name" required>
+        <label for="delivery-street" data-text="delivery.street"></label>
+        <textarea id="delivery-street" rows="2" autocomplete="street-address" required></textarea>
+        <label for="delivery-barangay" data-text="delivery.barangay"></label>
+        <input id="delivery-barangay" type="text" autocomplete="address-level3" required>
+        <label for="delivery-city" data-text="delivery.city"></label>
+        <input id="delivery-city" type="text" autocomplete="address-level2" required>
+        <label for="delivery-province" data-text="delivery.province"></label>
+        <input id="delivery-province" type="text" autocomplete="address-level1" required>
+        <label for="delivery-zip" data-text="delivery.zip"></label>
+        <input id="delivery-zip" type="text" inputmode="numeric" autocomplete="postal-code">
+        <label for="delivery-phone" data-text="delivery.phone"></label>
+        <input id="delivery-phone" type="tel" autocomplete="tel">
+        <button type="submit" class="delivery-send" data-text="delivery.share"></button>
+        <button type="button" class="delivery-copy" id="delivery-copy" data-text="delivery.copy"></button>
+        <p class="delivery-status" id="delivery-status" role="status"></p>
+        <textarea class="delivery-output" id="delivery-output" rows="5" readonly hidden aria-label="Your details"></textarea>
+        <p class="delivery-privacy" data-text="delivery.privacy"></p>
+      </form>
 
       <button type="button" class="seal-up" id="seal-up">
         <span class="mini-envelope" aria-hidden="true"></span>
@@ -127,17 +171,18 @@
     </section>
   </main>
 
-  <!-- ===== Pop-up note (shared by every object on the desk) ===== -->
+  <!-- ===== Pop-up card (shared by every item in the catalogue) ===== -->
   <dialog class="note-dialog" id="note-dialog" aria-labelledby="note-title">
-    <div class="note-sheet" id="note-sheet">
-      <span class="tape tape-top"></span>
-      <button type="button" class="note-x" id="note-x" aria-label="Close note">
+    <div class="note-sheet">
+      <span class="tape"></span>
+      <button type="button" class="note-x" id="note-x" aria-label="Close">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>
       </button>
       <div class="note-scroll" id="note-scroll">
+        <img class="note-image" id="note-image" alt="">
         <h3 id="note-title" tabindex="-1"></h3>
         <div id="note-body"></div>
-        <button type="button" class="note-close" id="note-close" data-text="desk.closeNote"></button>
+        <button type="button" class="note-close" id="note-close" data-text="catalogue.close"></button>
       </div>
     </div>
   </dialog>
