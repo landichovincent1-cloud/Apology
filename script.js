@@ -100,18 +100,6 @@ const CONTENT = {
       ],
     },
     {
-      id: "server",
-      photo: "assets/photos/bears.jpg",
-      important: true,
-      label: "Just us two",
-      title: "Just the two of us",
-      paragraphs: [
-        "I wanted to invite you to my Discord server so you could get to know my friends.",
-        "But you were so shy and only wanted to talk with me.",
-        "So I made a new server, just for the two of us.",
-      ],
-    },
-    {
       id: "world",
       photo: "assets/photos/summit.jpg",
       important: true,
@@ -121,6 +109,18 @@ const CONTENT = {
         "Then I joined my game, and you joined too, out of curiosity.",
         "So I gave you my usual welcome for friends: I walked you through it and explained everything in my world.",
         "My friends were all busy, and I got kind of hooked on playing with you.",
+      ],
+    },
+    {
+      id: "server",
+      photo: "assets/photos/bears.jpg",
+      important: true,
+      label: "Just us two",
+      title: "Just the two of us",
+      paragraphs: [
+        "I wanted to invite you to my Discord server so you could get to know my friends.",
+        "But you were so shy and only wanted to talk with me.",
+        "So I made a new server, just for the two of us.",
       ],
     },
     {
