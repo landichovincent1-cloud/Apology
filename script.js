@@ -89,6 +89,18 @@ const CONTENT = {
       ],
     },
     {
+      id: "world",
+      photo: "assets/photos/world.jpg",
+      important: true,
+      label: "My world",
+      title: "Welcome to my world",
+      paragraphs: [
+        "Then I joined my game, and you joined too, out of curiosity.",
+        "So I gave you my usual welcome for friends: I walked you through it and explained everything in my world.",
+        "My friends were all busy, and I got kind of hooked on playing with you.",
+      ],
+    },
+    {
       id: "obby",
       photo: "assets/photos/obby.jpg",
       important: true,
@@ -97,18 +109,6 @@ const CONTENT = {
       paragraphs: [
         "After that, I invited you to play an obby with me.",
         "We had so much fun that day.",
-      ],
-    },
-    {
-      id: "world",
-      photo: "assets/photos/summit.jpg",
-      important: true,
-      label: "My world",
-      title: "Welcome to my world",
-      paragraphs: [
-        "Then I joined my game, and you joined too, out of curiosity.",
-        "So I gave you my usual welcome for friends: I walked you through it and explained everything in my world.",
-        "My friends were all busy, and I got kind of hooked on playing with you.",
       ],
     },
     {
