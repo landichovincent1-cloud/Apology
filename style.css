@@ -1001,3 +1001,23 @@ main { width: 100%; }
 .answer-buttons.is-three.pos-3 .answer-yes { order: 1; }
 .answer-buttons.is-three.pos-3 .answer-no { order: 2; }
 .answer-buttons.is-three.pos-3 .answer-like { order: 3; }
+
+/* Lyrics falling like rain behind the page after "reject" */
+.lyric-rain { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.lyric {
+  position: absolute;
+  top: -10vh;
+  max-width: 70%;
+  font-family: var(--font-hand);
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--white);
+  text-shadow: 0 1px 8px rgb(130 35 50 / 0.5);
+  opacity: 0;
+  animation: lyric-fall linear forwards;
+}
+@keyframes lyric-fall {
+  0% { transform: translateY(0); opacity: 0; }
+  10%, 85% { opacity: 0.85; }
+  100% { transform: translateY(115vh); opacity: 0; }
+}

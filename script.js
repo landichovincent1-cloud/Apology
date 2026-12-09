@@ -287,6 +287,33 @@ const CONTENT = {
     noMessage: "No, but thank you for asking me. Let's just be friends.",
   },
 
+  // Music and falling lyrics on the page she sees after tapping reject.
+  // The song file goes in assets/music/ (see "file"). It plays once from the start and
+  // stops at "stopAt" seconds (58 = just before 0:59), fading out over the last 2 seconds.
+  // The lyrics fall one line at a time, spread evenly over that time.
+  closedMusic: {
+    file: "assets/music/kung-ayaw-mo-na-sa-akin.mp3",
+    volume: 0.6,
+    stopAt: 58,
+    lyrics: [
+      "Kung ayaw mo na sa akin",
+      "'Di mo na kailangang magkunwari",
+      "'Di rin para dapat ipilit",
+      "Kung ayaw na ngang manatili",
+      "Subalit baka magbago pa ang isip mo",
+      "May magagawa pa ba ako",
+      "O tutuloy ka ba sa paglisan mo",
+      "Paano naman ako",
+      "Kaya ko naman sigurong",
+      "Mag-isa",
+      "'Di talaga tayo, para sa isa't isa",
+      "Tadhana",
+      "Sa'tin ay hindi pa nakatakda",
+      "Hanggang dito na lang tayo",
+      "Paalam na nga mahal ko",
+    ],
+  },
+
   // Paste your Discord webhook URL between the quotes. When it is filled in, her
   // accept or reject is sent to your channel the moment she taps it.
   // Leave it empty and the page falls back to "send it to me".
@@ -531,11 +558,70 @@ function burstHearts(target, parent = document.body) {
   }
 }
 
+// Background song and falling lyrics for the page after "reject".
+// The song plays once up to CONTENT.closedMusic.stopAt, then fades out and stops.
+const music = {
+  audio: null,
+  rainTimer: null,
+  start() {
+    const cfg = CONTENT.closedMusic;
+    this.stop();
+    if (!this.audio) {
+      this.audio = new Audio(cfg.file);
+      this.audio.addEventListener("timeupdate", () => this.watch());
+    }
+    this.audio.loop = false;
+    this.audio.currentTime = 0;
+    this.audio.volume = cfg.volume;
+    this.audio.muted = !sound.enabled;
+    // Must run straight from her tap, or phones refuse to play. A missing file is ignored.
+    this.audio.play().catch(() => {});
+    this.startRain();
+  },
+  // Fades the song out over its last 2 seconds, then stops it at stopAt.
+  watch() {
+    const cfg = CONTENT.closedMusic;
+    const left = cfg.stopAt - this.audio.currentTime;
+    if (left <= 0) {
+      this.audio.pause();
+    } else if (left < 2) {
+      this.audio.volume = Math.max(0, cfg.volume * (left / 2));
+    }
+  },
+  stop() {
+    if (this.audio) this.audio.pause();
+    clearTimeout(this.rainTimer);
+    this.rainTimer = null;
+    $("#lyric-rain").replaceChildren();
+  },
+  sync() {
+    if (this.audio) this.audio.muted = !sound.enabled;
+  },
+  // One line every few seconds, evenly spread over the length of the song part.
+  startRain() {
+    const cfg = CONTENT.closedMusic;
+    if (!cfg.lyrics.length || reducedMotion.matches) return;
+    const gap = (cfg.stopAt * 1000) / cfg.lyrics.length;
+    let next = 0;
+    const drop = () => {
+      const line = el("span", "lyric", cfg.lyrics[next]);
+      line.style.left = `${6 + ((next * 29) % 60)}%`;
+      line.style.animationDuration = "11s";
+      line.addEventListener("animationend", () => line.remove());
+      $("#lyric-rain").append(line);
+      next += 1;
+      if (next < cfg.lyrics.length) this.rainTimer = setTimeout(drop, gap);
+    };
+    drop();
+  },
+};
+
 function setupSoundToggle() {
   const button = $("#sound-toggle");
   button.addEventListener("click", () => {
     sound.enabled = !sound.enabled;
     button.setAttribute("aria-pressed", String(sound.enabled));
+    music.sync();
     sound.tap();
   });
 }
@@ -1239,6 +1325,7 @@ ${text.yesMessage}`).then((sent) => {
     }
     state.busy = true;
     closedStore.set(true);
+    music.start();
     notifyMe(`${CONTENT.notify.noPrefix}\n${text.noMessage}`);
     await showScreen("closed", resetAnswer);
     state.busy = false;
@@ -1248,6 +1335,7 @@ ${text.yesMessage}`).then((sent) => {
     if (state.busy) return;
     state.busy = true;
     closedStore.set(false);
+    music.stop();
     await showScreen("final", fillFinalLetter);
     state.busy = false;
   });
@@ -1261,6 +1349,8 @@ ${text.yesMessage}`).then((sent) => {
     screen("welcome").classList.remove("is-active");
     screen("closed").hidden = false;
     screen("closed").classList.add("is-active");
+    // Phones only allow sound after a tap, so the song starts on her first tap here.
+    screen("closed").addEventListener("click", () => { if (!music.audio) music.start(); }, { once: true });
   }
 }
 
