@@ -1046,3 +1046,39 @@ main { width: 100%; }
 .now-playing.is-muted .now-playing-name::after { content: " (sound is off)"; }
 @keyframes eq { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
 .note-lyrics { margin-top: 18px; display: flex; flex-direction: column; gap: 1em; font-style: italic; font-size: 0.95rem; line-height: 1.6; color: var(--text-soft); white-space: pre-line; }
+
+/* Little gifts: a centered panel that stands out, so they are easy to notice and tap */
+.extras {
+  align-self: center;
+  width: min(100%, 400px);
+  margin: 6px auto 0;
+  padding: 20px 14px 22px;
+  text-align: center;
+  background: url("assets/paper-grain.svg"), var(--cream);
+  border: 6px solid var(--white);
+  border-radius: 20px;
+  outline: 1.500px dashed var(--pink-deep);
+  outline-offset: -5px;
+  box-shadow: var(--shadow-soft);
+}
+.extras-label { font-size: 2rem; line-height: 1.1; color: var(--rose); font-weight: 700; }
+.extras-hint { margin-top: 2px; font-family: var(--font-hand); font-size: 1.2rem; color: var(--text-soft); }
+.extras-list { justify-content: center; align-items: flex-start; gap: 10px 14px; margin-top: 12px; }
+.extra { min-width: 92px; min-height: 120px; gap: 6px; }
+.extra img {
+  width: 76px;
+  height: 76px;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: var(--shadow-small);
+  animation: gift-bob 2.6s ease-in-out infinite;
+}
+.extra-item:nth-child(2) .extra img { animation-delay: -0.9s; }
+.extra-item:nth-child(3) .extra img { animation-delay: -1.8s; }
+.extra-label { font-size: 1.35rem; color: var(--text); }
+@keyframes gift-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) { .extra img { animation: none; } }
