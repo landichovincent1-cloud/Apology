@@ -721,6 +721,9 @@ main { width: 100%; }
 .delivery-status { margin-top: 10px; font-family: var(--font-hand); font-size: 1.3rem; line-height: 1.3; color: var(--rose); }
 .delivery-status:empty { margin: 0; }
 .delivery .delivery-output { margin-top: 8px; }
+.know-mine { margin-top: 18px; padding: 16px 14px; border-radius: 16px; background: var(--white); border: 1.5px dashed var(--pink-deep); }
+.know-mine h4 { font-family: var(--font-hand); font-size: 1.6rem; color: var(--rose); margin-bottom: 6px; }
+.know-mine-label { display: block; margin-top: 10px; color: var(--rose); }
 .delivery-privacy { margin-top: 14px; font-size: 0.85rem; line-height: 1.5; color: var(--text-soft); }
 
 /* Accept or reject: two buttons of the same size */
@@ -743,6 +746,14 @@ main { width: 100%; }
 .answer-buttons button[aria-pressed="false"]:has(~ [aria-pressed="true"]),
 .answer-buttons button[aria-pressed="true"] ~ button { opacity: 0.55; }
 .answer-buttons button:active { scale: 0.96; }
+/* "Are you sure?" steps: the buttons move to a new spot each time she taps reject. */
+.answer-sure { margin-top: 10px; text-align: center; font-weight: 700; color: var(--rose); }
+.answer-buttons.pos-1 .answer-yes { order: 2; }
+.answer-buttons.pos-1 .answer-no { order: 1; }
+.answer-buttons.pos-2 { grid-template-columns: 1fr; }
+.answer-buttons.pos-2 .answer-yes { order: 2; }
+.answer-buttons.pos-2 .answer-no { order: 1; }
+.answer-buttons.pos-3 { grid-template-columns: 1fr; }
 .answer-form { display: flex; flex-direction: column; }
 .answer-reply { margin-top: 18px; }
 

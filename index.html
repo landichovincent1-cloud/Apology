@@ -15,8 +15,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
 
   <!-- Raise the number after ?v= when you change these files, so browsers fetch the new copies. -->
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="script.js?v=6" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="script.js?v=40" defer></script>
 </head>
 <body>
   <!--
@@ -129,7 +129,8 @@
       <!-- Her answer to the question at the end of the letter. -->
       <div class="paper delivery">
         <h3 data-text="answer.title"></h3>
-        <div class="answer-buttons">
+        <p class="answer-sure" id="answer-sure" role="status" hidden></p>
+        <div class="answer-buttons" id="answer-buttons">
           <button type="button" class="answer-yes" id="answer-yes" aria-pressed="false" data-text="answer.yes"></button>
           <button type="button" class="answer-no" id="answer-no" aria-pressed="false" data-text="answer.no"></button>
         </div>
@@ -142,46 +143,22 @@
         </form>
       </div>
 
-      <!-- These two only appear after she taps accept. -->
+      <!-- This only appears after she taps accept. -->
       <div class="after-yes" id="after-yes" hidden>
 
-      <!-- Getting to know her. The questions are listed in script.js. -->
-      <form class="paper delivery" id="about-form">
+      <!-- Getting to know each other. The fields are listed in script.js. Her answers are
+           sent to you automatically, then she sees yours. -->
+      <form class="paper delivery" id="know-form" autocomplete="on">
         <img src="assets/bear.svg" alt="">
-        <h3 data-text="about.title"></h3>
-        <p data-text="about.intro"></p>
-        <div class="about-fields" id="about-fields"></div>
-        <button type="submit" class="delivery-send" data-text="about.share"></button>
-        <button type="button" class="delivery-copy" id="about-copy" data-text="about.copy"></button>
-        <p class="delivery-status" id="about-status" role="status"></p>
-        <textarea class="delivery-output" id="about-output" rows="6" readonly hidden aria-label="Your answers"></textarea>
-        <p class="delivery-privacy" data-text="about.privacy"></p>
-      </form>
-
-      <!-- Delivery details. The inputs have no "name" on purpose, so nothing can be submitted anywhere. -->
-      <form class="paper delivery" id="delivery-form" autocomplete="on">
-        <img src="assets/bear-hug.svg" alt="">
-        <h3 data-text="delivery.title"></h3>
-        <p data-text="delivery.intro"></p>
-        <label for="delivery-name" data-text="delivery.name"></label>
-        <input id="delivery-name" type="text" autocomplete="name" required>
-        <label for="delivery-street" data-text="delivery.street"></label>
-        <textarea id="delivery-street" rows="2" autocomplete="street-address" required></textarea>
-        <label for="delivery-barangay" data-text="delivery.barangay"></label>
-        <input id="delivery-barangay" type="text" autocomplete="address-level3" required>
-        <label for="delivery-city" data-text="delivery.city"></label>
-        <input id="delivery-city" type="text" autocomplete="address-level2" required>
-        <label for="delivery-province" data-text="delivery.province"></label>
-        <input id="delivery-province" type="text" autocomplete="address-level1" required>
-        <label for="delivery-zip" data-text="delivery.zip"></label>
-        <input id="delivery-zip" type="text" inputmode="numeric" autocomplete="postal-code">
-        <label for="delivery-phone" data-text="delivery.phone"></label>
-        <input id="delivery-phone" type="tel" autocomplete="tel">
-        <button type="submit" class="delivery-send" data-text="delivery.share"></button>
-        <button type="button" class="delivery-copy" id="delivery-copy" data-text="delivery.copy"></button>
-        <p class="delivery-status" id="delivery-status" role="status"></p>
-        <textarea class="delivery-output" id="delivery-output" rows="5" readonly hidden aria-label="Your details"></textarea>
-        <p class="delivery-privacy" data-text="delivery.privacy"></p>
+        <h3 data-text="know.title"></h3>
+        <p data-text="know.intro"></p>
+        <div class="about-fields" id="know-fields"></div>
+        <button type="submit" class="delivery-send" data-text="know.send"></button>
+        <button type="button" class="delivery-copy" id="know-copy" data-text="know.copy" hidden></button>
+        <p class="delivery-status" id="know-status" role="status"></p>
+        <textarea class="delivery-output" id="know-output" rows="6" readonly hidden aria-label="Your answers"></textarea>
+        <div class="know-mine" id="know-mine" hidden></div>
+        <p class="delivery-privacy" data-text="know.privacy"></p>
       </form>
 
       </div>

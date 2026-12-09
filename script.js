@@ -35,7 +35,7 @@ const CONTENT = {
   // Shown after the final letter has been folded away.
   ending: {
     title: "I love you.",
-    subtitle: "Forever and ever.",
+    subtitle: "Thank you for reading.",
     hint: "tap the envelope to see us again",
   },
 
@@ -131,9 +131,15 @@ const CONTENT = {
       title: "The things you asked",
       paragraphs: [
         "You started asking me questions, so here are my answers.",
-        "Food: I eat anything that's edible, except seafood. It makes my tongue itch.",
-        "Favorite color: blue.",
+        "Food: I eat anything that's edible, especially spicy stuff. The only exception is seafood, which makes my tongue itch.",
+        "Favorite color: blue. Dark blue is the lonely, quiet, down side of me when I'm alone. Light blue is the mask I wear, the joyful, chaotic me with a smile that other people's little bursts of anger can't take away.",
         "I'm half introvert and half extrovert, like you. The difference is that I'm more outgoing with people I know, because once I know them, I give them all my trust.",
+        "I'm bad at solving problems because I hate conflict, so I avoid a lot of talk about people's lives and troubles. I'm sorry if I can't help with yours when you're down.",
+        "I only want to live and give, to make people happy. I don't want anything back, not even praise. Honest words are always enough for me, and yours mean the most.",
+        "I don't usually make the first move, because I feel like it makes me pushy.",
+        "I like weird stuff because it's fun.",
+        "I often think beautiful girls are all the same, so I don't like it when girls wear too much makeup. It hides their natural beauty.",
+        "I always pick personality over body type, because I think changing your body is much easier than changing who you are.",
       ],
     },
     {
@@ -172,6 +178,7 @@ const CONTENT = {
         "I like the way you teach me and correct me.",
         "I like how you speak. It's unique, in your own way.",
         "I like how you look strong outside and are still a soft girl inside.",
+        "I like how you sing. It's beautiful in its own way.",
         "You're so caring and fun to talk to at the same time.",
       ],
     },
@@ -179,21 +186,20 @@ const CONTENT = {
       id: "promise",
       icon: "assets/tulips.svg",
       important: true,
-      label: "Right here",
-      title: "I'll be right here",
+      label: "My honest thoughts",
+      title: "My honest thoughts at last",
       paragraphs: [
-        "I love how you trust me and open up to me. Bring me more of your problems. I'll listen.",
+        "I like how you trust me and open up to me. Bring me more of your problems. I'll listen.",
         "All I ever want is to make you smile. I don't always know how, and once, I only left you lonely.",
         "But I adore you: your playful side that makes my day, and the softness that comes out when you're tired.",
         "So I won't stop you from doing anything you want or choose. I'll just be here, supporting you in whatever you do.",
         "I want you to be free, and to be who you really are. I want you to open up more about yourself, your thoughts, your moods, the little things you keep inside.",
-        "I wish I could see more of your sweet side. Hearing you call me “baby” or “love” sometimes makes me really happy.",
+        "I wish I could see more of your sweet side. Hearing you call me “baby” sometimes makes me really happy. I thought I would want to hear you say you love me too.",
         "I feel kind of lonely when you leave. I have nothing to do, so I just wait until you get back.",
         "I wish I could give you a present, but you don't accept it, and that makes me a little sad. I do lose hope sometimes, and I keep asking myself: am I really making you happy?",
         "And it's okay if you'd rather not take a present. I just like making you smile.",
-        "I'm bad at solving problems because I hate conflict, so I avoid a lot of talk about people's lives and troubles. I'm sorry if I can't help with yours when you're down.",
-        "I only want to live and give, to make people happy. I don't want anything back, not even praise.",
-        "I can tell when people's praise is fake by their tone and their face, and I hate it. I'd rather have their honest thoughts, even harsh ones, than a fake conversation.",
+        "I thought I don't seem to make you happy, so this could be the last one I make for you.",
+        "Whatever kind of day you have, good or bad, loud or quiet, I'll be right here, glad to have you in my life.",
       ],
     },
   ],
@@ -238,7 +244,8 @@ const CONTENT = {
       "Because if one day things go wrong and I'm no longer there, I want you to know that you are still you. Nothing in you was taken or changed. The only thing you lost is me.",
       "I hope you'll accept me as your someone in your life.",
       "I want to be a part of your happiness.",
-      "So, will you be mine? Forever and ever.",
+      "I thought I always made you sad. I don't seem to make you happy, not enough to make you love me. But I'll still ask you one last time.",
+      "So, will you be part of my journey in life, and be my girl?",
     ],
     signOff: "— yours, always", // used when yourName is empty
     sealHint: "seal it with love",
@@ -246,13 +253,20 @@ const CONTENT = {
 
   // Her choice, right under the final letter. She sends it to you herself.
   answer: {
-    title: "So, will you be mine?",
+    title: "So, will you be part of my journey in life, and be my girl?",
     yes: "accept ♡",
     no: "reject",
+    // Shown one by one each time she taps reject. The buttons also move to a new spot
+    // each time. After the last one, the next tap on reject is final.
+    sure: [
+      "Are you sure?",
+      "Are you really sure?",
+      "Last chance. Are you sure you want to reject?",
+    ],
     yesReply: "Thank you for your answer! You just made me really happy. Send it to me so I know.",
     // The page she sees if she taps reject.
     closedTitle: "Thanks for your answer.",
-    closedText: "Thank you for being honest with me. I'll respect your choice.",
+    closedText: "Thank you for being honest with me. I'll respect your choice. I guess it will just be a friendship.",
     undo: "I tapped that by mistake",
     share: "send it to me",
     copy: "copy my answer",
@@ -260,51 +274,67 @@ const CONTENT = {
     copied: "Copied! Now paste it in our chat and send it to me.",
     manual: "Press and hold the text below to copy it, then send it to me.",
     messageTitle: "My answer",
-    yesMessage: "Yes, I'll be yours ♡",
-    noMessage: "No, but thank you for asking me.",
+    yesMessage: "Yes, I'll be part of your journey, and I'll be your girl ♡",
+    noMessage: "No, but thank you for asking me. Let's just be friends.",
   },
 
-  // Questions for her, under the final letter. Every answer is optional.
-  about: {
-    title: "I want to know you more",
-    intro: "You know a lot about me now. Your turn! Answer whichever you like.",
-    questions: [
-      "Your favorite food",
-      "Your favorite color",
-      "A song you love to sing",
-      "What makes you happy?",
-      "When you're sad, how can I be there for you?",
-      "Anything else you want me to know?",
-    ],
-    share: "send it to me",
+  // Paste your Discord webhook URL between the quotes. When it is filled in, her
+  // accept or reject is sent to your channel the moment she taps it.
+  // Leave it empty and the page falls back to "send it to me".
+  notify: {
+    discordWebhook: "https://discord.com/api/webhooks/1580215642857021602/R6eWgmo6czObV_n5veXAvhFt2hZNJmR4yxHuexxY9hNHWaArKyUbKDqOUKY1NmI8A-VD",
+    yesPrefix: "She tapped ACCEPT ♡",
+    noPrefix: "She tapped REJECT",
+    yesReplyAuto: "Thank you for your answer! You just made me really happy. I already got it.",
+  },
+
+  // "Let's get to know each other". Shown after she accepts. When she submits, her
+  // answers go to your Discord channel by themselves, and then she sees YOUR answer
+  // for every field she filled in. Address and number are sent to you but not mirrored back.
+  know: {
+    title: "Let's get to know each other",
+    intro: "Answer whichever you like. When you send it, you'll see my answer for each one you filled in.",
+    send: "send it to me",
     copy: "copy my answers",
-    privacy: "This website doesn't save or send your answers. Only the person you share them with gets them.",
     empty: "Write at least one answer first.",
-    shared: "Ready! Pick our chat and press send.",
+    sent: "Sent to me! Here's mine ♡",
+    failed: "I couldn't send it by itself. Press “copy my answers” and send it to me in our chat. Here's mine ♡",
     copied: "Copied! Now paste it in our chat and send it to me.",
     manual: "Press and hold the text below to copy it, then send it to me.",
-    messageTitle: "Getting to know me",
-  },
-
-  // The delivery form under that. Nothing is saved or sent by the website:
-  // she shares or copies the details to you herself.
-  delivery: {
-    title: "A little delivery",
-    intro: "I'd like to order something for you. If you want it, fill this in and send it to me.",
-    name: "Full name",
-    street: "House no. and street (add a landmark if you like)",
-    barangay: "Barangay",
-    city: "City or municipality",
-    province: "Province",
-    zip: "ZIP code (optional)",
-    phone: "Mobile number (optional, for the courier)",
-    share: "send it to me",
-    copy: "copy my details",
-    privacy: "This website doesn't save or send your details. Only the person you share them with gets them.",
-    shared: "Ready! Pick our chat and press send.",
-    copied: "Copied! Now paste it in our chat and send it to me.",
-    manual: "Press and hold the text below to copy it, then send it to me.",
-    messageTitle: "My delivery details",
+    mineTitle: "And here's mine",
+    messageTitle: "Getting to know each other",
+    privacy: "Your answers go only to me.",
+    // Messages for the address check.
+    checking: "Checking your address...",
+    badAddress: "That doesn't look like a real address yet. Add your house no., street and barangay.",
+    badZip: "A ZIP code has 4 digits, like 4100.",
+    badPhone: "That mobile number doesn't look right. Use 09XXXXXXXXX or +639XXXXXXXXX.",
+    notFound: "I couldn't find that city and province. Please check the spelling. If it's correct, press send again.",
+    // Her fields. group = which of my answers is shown after she fills it in.
+    fields: [
+      { key: "last", label: "Last name", group: "last" },
+      { key: "first", label: "First name", group: "first" },
+      { key: "middle", label: "Middle name", group: "middle" },
+      { key: "age", label: "Age", group: "age", type: "number" },
+      { key: "hobby", label: "Hobby", group: "hobby" },
+      { key: "color", label: "Favorite color", group: "color" },
+      { key: "food", label: "Favorite food", group: "food" },
+      { key: "address", label: "Address (house no., street, landmark, barangay)", multiline: true },
+      { key: "city", label: "City or municipality" },
+      { key: "province", label: "Province" },
+      { key: "zip", label: "ZIP code" },
+      { key: "phone", label: "Mobile number", type: "tel" },
+    ],
+    // MY answers. Fill in the empty ones; empty ones are simply not shown.
+    mine: [
+      { group: "last", label: "My last name", value: "Landicho" },
+      { group: "first", label: "My first name", value: "Vincent" },
+      { group: "middle", label: "My middle name", value: "P." },
+      { group: "age", label: "My age", value: "22" },
+      { group: "hobby", label: "My hobby", value: "Gaming and watching anime" },
+      { group: "color", label: "My favorite color", value: "Navy blue and light blue" },
+      { group: "food", label: "My favorite food", value: "Anything, especially spicy. No seafood." },
+    ],
   },
 };
 
@@ -886,6 +916,23 @@ function setupSendForm(prefix, text, buildMessage) {
   });
 }
 
+// Sends her answer to your Discord channel by itself. Does nothing if no webhook is set.
+// Returns true only if Discord accepted it.
+async function notifyMe(content) {
+  const url = CONTENT.notify.discordWebhook.trim();
+  if (!url) return false;
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ content }),
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
 // Remembers a rejection on this device, so the link stays closed when reopened.
 const closedStore = {
   key: "for-my-girl-closed",
@@ -907,6 +954,15 @@ function resetAnswer() {
   ["yes", "no"].forEach((key) => $(`#answer-${key}`).setAttribute("aria-pressed", "false"));
   $("#answer-form").hidden = true;
   $("#after-yes").hidden = true;
+  resetSure();
+}
+
+// Puts the "are you sure?" steps and the button positions back to the start.
+let sureStep = 0;
+function resetSure() {
+  sureStep = 0;
+  $("#answer-sure").hidden = true;
+  $("#answer-buttons").classList.remove("pos-1", "pos-2", "pos-3");
 }
 
 function setupAnswer() {
@@ -915,6 +971,7 @@ function setupAnswer() {
   // Accept: show the reply, then the questions and the delivery form.
   $("#answer-yes").addEventListener("click", () => {
     if (state.busy) return;
+    resetSure();
     $("#answer-yes").setAttribute("aria-pressed", "true");
     $("#answer-no").setAttribute("aria-pressed", "false");
     $("#answer-reply").textContent = text.yesReply;
@@ -922,14 +979,28 @@ function setupAnswer() {
     $("#after-yes").hidden = false;
     sound.chime();
     burstHearts($("#answer-yes"));
+    notifyMe(`${CONTENT.notify.yesPrefix}\n${text.yesMessage}`).then((sent) => {
+      if (sent) $("#answer-reply").textContent = CONTENT.notify.yesReplyAuto;
+    });
   });
 
   // Reject: close the letter and thank her. Nothing else is asked.
   $("#answer-no").addEventListener("click", async () => {
     if (state.busy) return;
-    state.busy = true;
     sound.tap();
+    // First three taps only ask "are you sure?" and move the buttons around.
+    if (sureStep < text.sure.length) {
+      const sure = $("#answer-sure");
+      sure.textContent = text.sure[sureStep];
+      sure.hidden = false;
+      sureStep += 1;
+      $("#answer-buttons").classList.remove("pos-1", "pos-2", "pos-3");
+      $("#answer-buttons").classList.add(`pos-${sureStep}`);
+      return;
+    }
+    state.busy = true;
     closedStore.set(true);
+    notifyMe(`${CONTENT.notify.noPrefix}\n${text.noMessage}`);
     await showScreen("closed", resetAnswer);
     state.busy = false;
   });
@@ -954,45 +1025,124 @@ function setupAnswer() {
   }
 }
 
-function setupAbout() {
-  const text = CONTENT.about;
+// "Let's get to know each other": sends her answers to you by itself, then shows hers next to mine.
+function setupKnow() {
+  const text = CONTENT.know;
+  const wrap = $("#know-fields");
 
-  // One label and answer box for each question.
-  $("#about-fields").replaceChildren(
-    ...text.questions.flatMap((question, i) => {
-      const label = el("label", "", question);
-      label.htmlFor = `about-${i}`;
-      const box = el("textarea");
-      box.id = `about-${i}`;
-      box.rows = 2;
-      return [label, box];
+  wrap.replaceChildren(
+    ...text.fields.flatMap((field) => {
+      const nodes = [];
+      const label = el("label", "", field.label);
+      label.htmlFor = `know-${field.key}`;
+      const input = field.multiline ? el("textarea") : el("input");
+      if (field.multiline) input.rows = 2;
+      else input.type = field.type || "text";
+      if (field.type === "number") { input.min = 1; input.inputMode = "numeric"; }
+      input.id = `know-${field.key}`;
+      nodes.push(label, input);
+      return nodes;
     })
   );
 
-  setupSendForm("about", text, () => {
-    const answers = text.questions
-      .map((question, i) => [question, $(`#about-${i}`).value.trim()])
-      .filter(([, answer]) => answer);
-    $("#about-status").textContent = answers.length ? "" : text.empty;
-    if (!answers.length) return null;
-    return [text.messageTitle, ...answers.map(([question, answer]) => `${question}\n${answer}`)].join("\n\n");
+  const answered = () =>
+    text.fields
+      .map((field) => ({ ...field, value: $(`#know-${field.key}`).value.trim() }))
+      .filter((field) => field.value);
+
+  function buildMessage(list) {
+    return [text.messageTitle, ...list.map((f) => `${f.label}: ${f.value}`)].join("\n");
+  }
+
+  // Shows my answer for each group she filled in.
+  function showMine(list) {
+    const groups = new Set(list.map((f) => f.group).filter(Boolean));
+    const items = text.mine.filter((m) => m.value && groups.has(m.group));
+    const box = $("#know-mine");
+    box.replaceChildren(
+      ...(items.length
+        ? [el("h4", "", text.mineTitle), ...items.flatMap((m) => [el("strong", "know-mine-label", m.label), el("p", "", m.value)])]
+        : [])
+    );
+    box.hidden = !items.length;
+  }
+
+  // Does this look like a real address? Returns a message to show, or "" if it's fine.
+  function checkFormat(list) {
+    const get = (key) => (list.find((f) => f.key === key) || {}).value || "";
+    const address = get("address");
+    if (address) {
+      const words = address.split(/\s+/).filter((w) => /[a-zA-Z0-9]/.test(w));
+      const letters = address.replace(/[^a-zA-Z]/g, "");
+      const mashed = /(.)\1{3,}/.test(address) || (letters && !/[aeiouAEIOU]/.test(letters));
+      if (words.length < 2 || address.length < 8 || mashed || !/[a-zA-Z]/.test(address)) return text.badAddress;
+    }
+    if (get("zip") && !/^\d{4}$/.test(get("zip"))) return text.badZip;
+    const phone = get("phone").replace(/[\s-]/g, "");
+    if (phone && !/^(09\d{9}|\+639\d{9}|639\d{9})$/.test(phone)) return text.badPhone;
+    return "";
+  }
+
+  // Asks OpenStreetMap whether the city and province exist. Only those two are sent.
+  // If the lookup can't run (offline, blocked), it never blocks her.
+  async function placeExists(list) {
+    const get = (key) => (list.find((f) => f.key === key) || {}).value || "";
+    const city = get("city");
+    const province = get("province");
+    if (!city && !province) return true;
+    try {
+      const query = [city, province, "Philippines"].filter(Boolean).join(", ");
+      const response = await fetch(
+        `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ph&q=${encodeURIComponent(query)}`
+      );
+      if (!response.ok) return true;
+      return (await response.json()).length > 0;
+    } catch {
+      return true;
+    }
+  }
+
+  // If the place wasn't found, she can press send again to send it anyway.
+  let allowUnchecked = false;
+  $("#know-form").addEventListener("input", () => { allowUnchecked = false; });
+
+  $("#know-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const list = answered();
+    const status = $("#know-status");
+    if (!list.length) { status.textContent = text.empty; return; }
+    sound.tap();
+    const problem = checkFormat(list);
+    if (problem) { status.textContent = problem; return; }
+    if (!allowUnchecked) {
+      status.textContent = text.checking;
+      if (!(await placeExists(list))) {
+        allowUnchecked = true;
+        status.textContent = text.notFound;
+        return;
+      }
+    }
+    const sent = await notifyMe(buildMessage(list));
+    status.textContent = sent ? text.sent : text.failed;
+    showMine(list);
+    $("#know-copy").hidden = sent;
   });
-}
 
-function setupDelivery() {
-  const text = CONTENT.delivery;
-
-  // Returns the message to send, or null if a required box is still empty.
-  setupSendForm("delivery", text, () => {
-    const keys = ["name", "street", "barangay", "city", "province", "zip", "phone"];
-    const fields = keys.map((key) => {
-      const input = $(`#delivery-${key}`);
-      input.value = input.value.trim();
-      return { label: text[key].split(" (")[0], input };
-    });
-    if (!$("#delivery-form").reportValidity()) return null;
-    const filled = fields.filter((f) => f.input.value); // skip empty optional boxes
-    return [text.messageTitle, ...filled.map((f) => `${f.label}: ${f.input.value}`)].join("\n");
+  $("#know-copy").addEventListener("click", async () => {
+    const list = answered();
+    if (!list.length) { $("#know-status").textContent = text.empty; return; }
+    const message = buildMessage(list);
+    const output = $("#know-output");
+    try {
+      await navigator.clipboard.writeText(message);
+      $("#know-status").textContent = text.copied;
+      output.hidden = true;
+    } catch {
+      $("#know-status").textContent = text.manual;
+      output.value = message;
+      output.hidden = false;
+      output.select();
+    }
   });
 }
 
@@ -1016,5 +1166,4 @@ buildCatalogue();
 setupNoteDialog();
 setupFinal();
 setupAnswer();
-setupAbout();
-setupDelivery();
+setupKnow();
