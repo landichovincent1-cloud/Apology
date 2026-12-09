@@ -15,8 +15,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
 
   <!-- Raise the number after ?v= when you change these files, so browsers fetch the new copies. -->
-  <link rel="stylesheet" href="style.css?v=5">
-  <script src="script.js?v=40" defer></script>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="script.js?v=44" defer></script>
 </head>
 <body>
   <!--
@@ -83,6 +83,17 @@
       </article>
       <!-- A real button so keyboard users can reveal the text too. -->
       <button type="button" class="hint hint-button" id="letter-hint"></button>
+    </section>
+
+    <!-- ===== Screen 2b: The book. Flip through the story, then see the catalogue ===== -->
+    <section class="screen book-screen" data-screen="book" hidden>
+      <h2 class="sr-only" tabindex="-1">Our story</h2>
+      <div class="book" id="book"></div>
+      <div class="book-nav">
+        <button type="button" class="book-btn" id="book-prev" data-text="book.prev"></button>
+        <span class="book-count" id="book-count" aria-live="polite"></span>
+        <button type="button" class="book-btn" id="book-next" data-text="book.next"></button>
+      </div>
     </section>
 
     <!-- ===== Screen 3: The catalogue ===== -->

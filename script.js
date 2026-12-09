@@ -51,7 +51,20 @@ const CONTENT = {
     ],
     hintStart: "tap the paper",
     hintMore: "tap to keep reading",
-    hintEnd: "tap to open our catalogue",
+    hintEnd: "tap to open our book",
+  },
+
+  // The book she flips through after the letter. The pages are the ones listed below
+  // under "pages". When she reaches the end she opens the catalogue.
+  book: {
+    coverTitle: "Our story",
+    coverText: "Turn the page, one at a time.",
+    endTitle: "The end",
+    endText: "Well, almost. Here's everything again, to open whenever you like.",
+    open: "open the catalogue",
+    prev: "‹ back",
+    next: "next ›",
+    count: "{n} of {total}",
   },
 
   catalogue: {
@@ -143,25 +156,16 @@ const CONTENT = {
       ],
     },
     {
-      id: "smile",
-      icon: "assets/daisy.svg",
+      id: "me",
+      icon: "assets/bear-hug.svg",
       important: true,
-      label: "Behind my smile",
-      title: "Behind my bright smile",
+      label: "That's me",
+      title: "That's me, behind my smile",
       paragraphs: [
         "I avoid conflict as much as I can. When I hurt someone, I say sorry or give them a gift.",
         "When something isn't right, negative thoughts and feelings swallow me quickly, so I always keep a bright face.",
         "My social battery runs out fast, and I might go quiet when I'm sad.",
         "I give people more than I expect to get back, because I know how it feels to have no one to stand on.",
-      ],
-    },
-    {
-      id: "me",
-      icon: "assets/bear-hug.svg",
-      important: true,
-      label: "That's me",
-      title: "That's me",
-      paragraphs: [
         "I learned to stand my ground and accept however people see me, because everyone sees life differently.",
         "I'm careful about who I get close to. I don't judge by looks. I get to know someone's personality first, because beauty is prettier on the inside.",
         "I love making people laugh. Money can't buy the memories of the people you've given joy to.",
@@ -239,7 +243,7 @@ const CONTENT = {
       "I chose you because you're the one who stayed. Even after we argued, you didn't leave me.",
       "That's the person I want to love: someone who can tell me when I'm wrong, who cares for me and supports me when I'm sad.",
       "Your voice is beautiful, and I enjoy singing and talking with you.",
-      "I don't care what people think, even if they don't approve. I'm the one who loves you, not them.",
+      "I don't mind what other people think, even if they don't approve, because my feelings for you are my own.",
       "I don't want you to become someone different because of me. I fell for the real you, and that's the you I want you to keep.",
       "Because if one day things go wrong and I'm no longer there, I want you to know that you are still you. Nothing in you was taken or changed. The only thing you lost is me.",
       "I hope you'll accept me as your someone in your life.",
@@ -324,6 +328,7 @@ const CONTENT = {
       { key: "province", label: "Province" },
       { key: "zip", label: "ZIP code" },
       { key: "phone", label: "Mobile number", type: "tel" },
+      { key: "about", label: "Tell me more about yourself", multiline: true },
     ],
     // MY answers. Fill in the empty ones; empty ones are simply not shown.
     mine: [
@@ -462,18 +467,47 @@ const sound = {
   },
 };
 
-// Hearts that drift up behind the page.
+// Behind the page: flowers on both sides, plus hearts and little bears drifting up.
 function setupFloatingHearts() {
-  if (reducedMotion.matches) return;
-  const hearts = Array.from({ length: 10 }, (_, i) => {
-    const heart = el("span", "floater", "♥");
-    heart.style.left = `${(i * 37 + 6) % 94}%`;
-    heart.style.fontSize = `${12 + ((i * 7) % 16)}px`;
-    heart.style.animationDuration = `${11 + ((i * 3) % 9)}s`;
-    heart.style.animationDelay = `${-i * 2.3}s`;
-    return heart;
+  const sides = [
+    ["assets/tulips.svg", "side-flower left", "6%", "92px"],
+    ["assets/daisy.svg", "side-flower left", "36%", "70px"],
+    ["assets/tulips.svg", "side-flower left", "66%", "80px"],
+    ["assets/daisy.svg", "side-flower right", "14%", "74px"],
+    ["assets/tulips.svg", "side-flower right", "44%", "90px"],
+    ["assets/daisy.svg", "side-flower right", "76%", "68px"],
+  ].map(([src, className, top, size], i) => {
+    const flower = el("img", className);
+    flower.src = src;
+    flower.alt = "";
+    flower.style.top = top;
+    flower.style.width = size;
+    flower.style.animationDelay = `${-i * 1.1}s`;
+    return flower;
   });
-  $("#floaters").replaceChildren(...hearts);
+
+  const floaters = [];
+  if (!reducedMotion.matches) {
+    for (let i = 0; i < 10; i++) {
+      const heart = el("span", "floater", "♥");
+      heart.style.left = `${(i * 37 + 6) % 94}%`;
+      heart.style.fontSize = `${12 + ((i * 7) % 16)}px`;
+      heart.style.animationDuration = `${11 + ((i * 3) % 9)}s`;
+      heart.style.animationDelay = `${-i * 2.3}s`;
+      floaters.push(heart);
+    }
+    for (let i = 0; i < 6; i++) {
+      const bear = el("img", "floater floater-bear");
+      bear.src = "assets/bear.svg";
+      bear.alt = "";
+      bear.style.left = `${(i * 53 + 14) % 90}%`;
+      bear.style.width = `${26 + ((i * 9) % 18)}px`;
+      bear.style.animationDuration = `${15 + ((i * 4) % 10)}s`;
+      bear.style.animationDelay = `${-i * 3.7}s`;
+      floaters.push(bear);
+    }
+  }
+  $("#floaters").replaceChildren(...sides, ...floaters);
 }
 
 // A few hearts popping out of whatever was just tapped.
@@ -641,13 +675,128 @@ function setupLetter() {
       sound.paper(0.4);
       $("#letter").classList.add("is-folding");
       await wait(500);
-      await showScreen("catalogue");
+      await showScreen("book");
       state.busy = false;
     }
   }
 
   // Tapping anywhere on this screen counts.
   screen("letter").addEventListener("click", advance);
+}
+
+/* --------------------------------------------------------------------------
+   6b. Book: flip through the story, then the catalogue opens
+   -------------------------------------------------------------------------- */
+function setupBook() {
+  const text = CONTENT.book;
+  const book = $("#book");
+  const pages = CONTENT.pages;
+
+  const leafInner = (extra) => {
+    const leaf = el("div", "leaf");
+    const inner = el("div", `leaf-inner ${extra || ""}`.trim());
+    leaf.append(inner);
+    return { leaf, inner };
+  };
+
+  // Cover, then one page per story page, then the end page with the button.
+  const cover = leafInner("leaf-cover");
+  const coverImg = el("img");
+  coverImg.src = "assets/bear.svg";
+  coverImg.alt = "";
+  cover.inner.append(coverImg, el("h2", "", text.coverTitle), el("p", "subtitle", text.coverText));
+
+  const storyLeaves = pages.map((page, i) => {
+    const { leaf, inner } = leafInner();
+    const number = `${CONTENT.catalogue.itemNumber} ${String(i + 1).padStart(2, "0")}`;
+    const img = el("img", page.photo ? "leaf-photo" : "leaf-drawing");
+    img.src = page.photo || page.icon;
+    img.alt = page.photo ? page.title : "";
+    if (page.focus) img.style.objectPosition = page.focus;
+    const body = el("div", "leaf-text");
+    body.append(...page.paragraphs.map((p) => el("p", "", p)));
+    inner.append(el("span", "leaf-number", number), img, el("h3", "", page.title), body);
+    return leaf;
+  });
+
+  const end = leafInner("leaf-end");
+  const endImg = el("img");
+  endImg.src = "assets/tulips.svg";
+  endImg.alt = "";
+  const openButton = el("button", "leaf-open", text.open);
+  openButton.type = "button";
+  end.inner.append(endImg, el("h2", "", text.endTitle), el("p", "subtitle", text.endText), openButton);
+
+  const leaves = [cover.leaf, ...storyLeaves, end.leaf];
+  book.replaceChildren(...leaves);
+
+  let current = 0;
+  let lastTurn = 0;
+
+  function render() {
+    leaves.forEach((leaf, i) => {
+      const flipped = i < current;
+      leaf.classList.toggle("is-flipped", flipped);
+      leaf.style.zIndex = flipped ? i : leaves.length - i;
+      leaf.inert = i !== current;
+    });
+    $("#book-prev").disabled = current === 0;
+    $("#book-next").disabled = current === leaves.length - 1;
+    const onStory = current >= 1 && current <= pages.length;
+    $("#book-count").textContent = onStory
+      ? text.count.replace("{n}", current).replace("{total}", pages.length)
+      : "";
+    leaves[current].querySelector(".leaf-inner").scrollTop = 0;
+  }
+
+  function turn(direction) {
+    if (Date.now() - lastTurn < 550) return;
+    const next = current + direction;
+    if (next < 0 || next >= leaves.length) return;
+    lastTurn = Date.now();
+    current = next;
+    sound.paper(0.35);
+    render();
+  }
+
+  $("#book-next").addEventListener("click", () => turn(1));
+  $("#book-prev").addEventListener("click", () => turn(-1));
+
+  // Swipe left for the next page, right to go back.
+  let startX = null;
+  let startY = 0;
+  book.addEventListener("pointerdown", (event) => { startX = event.clientX; startY = event.clientY; });
+  book.addEventListener("pointerup", (event) => {
+    if (startX === null) return;
+    const dx = event.clientX - startX;
+    const dy = event.clientY - startY;
+    startX = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) turn(dx < 0 ? 1 : -1);
+  });
+  book.addEventListener("pointercancel", () => { startX = null; });
+
+  document.addEventListener("keydown", (event) => {
+    if (screen("book").hidden) return;
+    if (event.key === "ArrowRight") turn(1);
+    if (event.key === "ArrowLeft") turn(-1);
+  });
+
+  // The end: every page has been seen, so the catalogue unlocks the last letter.
+  openButton.addEventListener("click", async () => {
+    if (state.busy) return;
+    state.busy = true;
+    sound.paper(0.4);
+    pages.forEach((page) => state.read.add(page.id));
+    storage.save([...state.read]);
+    document
+      .querySelectorAll("#board .card")
+      .forEach((card) => card.classList.add("is-read"));
+    updateProgress();
+    await showScreen("catalogue");
+    state.busy = false;
+  });
+
+  render();
 }
 
 /* --------------------------------------------------------------------------
@@ -1163,6 +1312,7 @@ setupSoundToggle();
 setupEnvelope();
 setupLetter();
 buildCatalogue();
+setupBook();
 setupNoteDialog();
 setupFinal();
 setupAnswer();
