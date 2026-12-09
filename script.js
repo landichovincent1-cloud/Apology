@@ -212,6 +212,7 @@ const CONTENT = {
   extras: [
     {
       id: "hug",
+      song: "assets/music/bear-homesick.mp3",
       icon: "assets/bear.svg",
       label: "a bear hug",
       title: "One bear hug",
@@ -219,6 +220,7 @@ const CONTENT = {
     },
     {
       id: "flower",
+      song: "assets/music/flower-alice.mp3",
       icon: "assets/daisy.svg",
       label: "a flower",
       title: "A flower for you",
@@ -226,6 +228,7 @@ const CONTENT = {
     },
     {
       id: "heart",
+      song: "assets/music/heart-i-guess-im-in-love.mp3",
       icon: "assets/heart.svg",
       label: "my heart",
       title: "My heart",
@@ -276,7 +279,6 @@ const CONTENT = {
     // The page she sees if she taps reject.
     closedTitle: "Thanks for your answer.",
     closedText: "Thank you for being honest with me. I'll respect your choice. I guess it will just be a friendship.",
-    undo: "I tapped that by mistake",
     share: "send it to me",
     copy: "copy my answer",
     shared: "Ready! Pick our chat and press send.",
@@ -616,12 +618,32 @@ const music = {
   },
 };
 
+// A song for the little gifts: plays while the pop-up is open, stops when it closes.
+const giftSong = {
+  audio: null,
+  play(file) {
+    this.stop();
+    this.audio = new Audio(file);
+    this.audio.volume = 0.6;
+    this.audio.muted = !sound.enabled;
+    // Started straight from her tap, or phones won't allow it. A missing file is ignored.
+    this.audio.play().catch(() => {});
+  },
+  stop() {
+    if (this.audio) { this.audio.pause(); this.audio = null; }
+  },
+  sync() {
+    if (this.audio) this.audio.muted = !sound.enabled;
+  },
+};
+
 function setupSoundToggle() {
   const button = $("#sound-toggle");
   button.addEventListener("click", () => {
     sound.enabled = !sound.enabled;
     button.setAttribute("aria-pressed", String(sound.enabled));
     music.sync();
+    giftSong.sync();
     sound.tap();
   });
 }
@@ -1025,6 +1047,7 @@ async function openNote(note, button) {
   state.busy = true;
   activeButton = button;
 
+  if (note.song) giftSong.play(note.song);
   sound.tap();
   replayAnimation(button, "is-tapped");
   await wait(220);
@@ -1059,6 +1082,7 @@ async function closeNote({ fromHistory = false } = {}) {
 
   if (!fromHistory && history.state && history.state.note) history.back();
 
+  giftSong.stop();
   sound.paper(0.2);
   dialog.classList.add("is-closing");
   await wait(320);
@@ -1331,15 +1355,6 @@ ${text.yesMessage}`).then((sent) => {
     state.busy = false;
   });
 
-  $("#answer-undo").addEventListener("click", async () => {
-    if (state.busy) return;
-    state.busy = true;
-    closedStore.set(false);
-    music.stop();
-    await showScreen("final", fillFinalLetter);
-    state.busy = false;
-  });
-
   setupSendForm("answer", text, () => `${text.messageTitle}: ${text.yesMessage}`);
   setupSendForm("closed", text, () => `${text.messageTitle}: ${text.noMessage}`);
 
@@ -1349,8 +1364,6 @@ ${text.yesMessage}`).then((sent) => {
     screen("welcome").classList.remove("is-active");
     screen("closed").hidden = false;
     screen("closed").classList.add("is-active");
-    // Phones only allow sound after a tap, so the song starts on her first tap here.
-    screen("closed").addEventListener("click", () => { if (!music.audio) music.start(); }, { once: true });
   }
 }
 
