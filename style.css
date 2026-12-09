@@ -984,3 +984,20 @@ main { width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .leaf, .leaf.is-flipped { transition-duration: 0.01s; }
 }
+
+/* Accept steps: three buttons stacked (accept, I like him, reject), then a single "okay" */
+.answer-buttons .answer-like { color: var(--rose); background: var(--white); }
+.answer-buttons .answer-okay { grid-column: 1 / -1; color: var(--white); background: var(--rose); }
+.answer-buttons.is-three { grid-template-columns: 1fr; }
+.answer-buttons.is-three .answer-yes { order: 1; }
+.answer-buttons.is-three .answer-like { order: 2; }
+.answer-buttons.is-three .answer-no { order: 3; }
+.answer-buttons.is-three.pos-1 .answer-no { order: 1; }
+.answer-buttons.is-three.pos-1 .answer-yes { order: 2; }
+.answer-buttons.is-three.pos-1 .answer-like { order: 3; }
+.answer-buttons.is-three.pos-2 .answer-like { order: 1; }
+.answer-buttons.is-three.pos-2 .answer-no { order: 2; }
+.answer-buttons.is-three.pos-2 .answer-yes { order: 3; }
+.answer-buttons.is-three.pos-3 .answer-yes { order: 1; }
+.answer-buttons.is-three.pos-3 .answer-no { order: 2; }
+.answer-buttons.is-three.pos-3 .answer-like { order: 3; }

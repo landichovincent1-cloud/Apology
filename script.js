@@ -260,6 +260,11 @@ const CONTENT = {
     title: "So, will you be part of my journey in life, and be my girl?",
     yes: "accept ♡",
     no: "reject",
+    // Accept also asks twice. The first tap shows a third button, "I like him", which
+    // skips the rest. Tapping accept again shows an "okay" before the next part.
+    like: "I like him",
+    okay: "okay",
+    acceptSure: ["Are you sure?", "Are you really sure?"],
     // Shown one by one each time she taps reject. The buttons also move to a new spot
     // each time. After the last one, the next tap on reject is final.
     sure: [
@@ -1153,18 +1158,23 @@ function resetAnswer() {
 
 // Puts the "are you sure?" steps and the button positions back to the start.
 let sureStep = 0;
+let acceptStep = 0;
 function resetSure() {
   sureStep = 0;
+  acceptStep = 0;
   $("#answer-sure").hidden = true;
-  $("#answer-buttons").classList.remove("pos-1", "pos-2", "pos-3");
+  $("#answer-buttons").classList.remove("pos-1", "pos-2", "pos-3", "is-three");
+  $("#answer-like").hidden = true;
+  $("#answer-okay").hidden = true;
+  $("#answer-yes").hidden = false;
+  $("#answer-no").hidden = false;
 }
 
 function setupAnswer() {
   const text = CONTENT.answer;
 
-  // Accept: show the reply, then the questions and the delivery form.
-  $("#answer-yes").addEventListener("click", () => {
-    if (state.busy) return;
+  // She said yes: show the reply, then the questions.
+  function completeAccept() {
     resetSure();
     $("#answer-yes").setAttribute("aria-pressed", "true");
     $("#answer-no").setAttribute("aria-pressed", "false");
@@ -1173,9 +1183,44 @@ function setupAnswer() {
     $("#after-yes").hidden = false;
     sound.chime();
     burstHearts($("#answer-yes"));
-    notifyMe(`${CONTENT.notify.yesPrefix}\n${text.yesMessage}`).then((sent) => {
+    notifyMe(`${CONTENT.notify.yesPrefix}
+${text.yesMessage}`).then((sent) => {
       if (sent) $("#answer-reply").textContent = CONTENT.notify.yesReplyAuto;
     });
+  }
+
+  // Accept: two "are you sure?" steps. "I like him" skips straight to the next part.
+  $("#answer-yes").addEventListener("click", () => {
+    if (state.busy || $("#answer-yes").getAttribute("aria-pressed") === "true") return;
+    sound.tap();
+    const sure = $("#answer-sure");
+    if (acceptStep === 0) {
+      acceptStep = 1;
+      sureStep = 0;
+      sure.textContent = text.acceptSure[0];
+      sure.hidden = false;
+      $("#answer-buttons").classList.remove("pos-1", "pos-2", "pos-3");
+      $("#answer-buttons").classList.add("is-three");
+      $("#answer-like").hidden = false;
+      return;
+    }
+    // Accepted again: one "okay" before the next part.
+    acceptStep = 2;
+    sure.textContent = text.acceptSure[1];
+    sure.hidden = false;
+    $("#answer-buttons").classList.remove("pos-1", "pos-2", "pos-3", "is-three");
+    $("#answer-yes").hidden = true;
+    $("#answer-like").hidden = true;
+    $("#answer-no").hidden = true;
+    $("#answer-okay").hidden = false;
+  });
+  $("#answer-like").addEventListener("click", () => {
+    if (state.busy) return;
+    completeAccept();
+  });
+  $("#answer-okay").addEventListener("click", () => {
+    if (state.busy) return;
+    completeAccept();
   });
 
   // Reject: close the letter and thank her. Nothing else is asked.
