@@ -272,7 +272,7 @@ const CONTENT = {
   ],
 
   final: {
-    photo: "assets/photos/her.jpg", // leave "" for no picture
+    photo: "assets/photos/her-smile.jpg", // leave "" for no picture
     photoCaption: "my girl ♡",
     title: "My love,",
     paragraphs: [
