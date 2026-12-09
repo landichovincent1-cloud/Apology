@@ -213,6 +213,15 @@ const CONTENT = {
     {
       id: "hug",
       song: "assets/music/bear-homesick.mp3",
+      songName: "homesick · wave to earth",
+      lyrics: [
+        "In this cold place, where the snow hasn't melted yet\nLeaves that resemble the cold are growing, oh-oh-oh-oh, yeah\nMy freezing breath, frozen memories, oh-oh\nOh, where my house has gone, I lost my bearings",
+        "Oh-oh-oh-ah\nOh-oh\nI'm lost in my dreams\nOh-I, oh-I, oh-I\n(Ah-ah)\n(I'm lost in my dreams)",
+        "Erase me from here and set me free\nAll I wanted was to fly high (Ooh, oh, ah-ah)\nI can't believe my wings are broken\nAnd fell against the sky\nOh-oh-oh-ah",
+        "Will you please take me home?\nA flightless feather, oh-oh-oh\nMy freezing breath, frozen memories\nFearless behavior\nIt doesn't exist in me anymore",
+        "Erase me from here and set me free\nAll I wanted was to fly high (Ooh, oh, ah-ah)\nI can't believe my wings are broken\nAnd fell against the sky\nOh-oh-oh-ah",
+        "Will you please take me home?\nOh-oh, oh-oh-oh-oh",
+      ],
       icon: "assets/bear.svg",
       label: "a bear hug",
       title: "One bear hug",
@@ -221,6 +230,18 @@ const CONTENT = {
     {
       id: "flower",
       song: "assets/music/flower-alice.mp3",
+      songName: "Alice · GDEE",
+      lyrics: [
+        "Oh-woah, oh",
+        "'Di makaalis sa'ting nakaraan\n'Di ko maalis larawan mo sa'king isipan\nNa para bang ako'y nabihag mo (Bihag mo)",
+        "Ilang buwan na rin ang dumaan (Ilang buwan)\nTandang-tanda ko pa rin kung pa'no mo 'ko tingnan kapag ika'y kinikilig\nAt kung pa'no mo napaibig (Ooh)",
+        "Ang ibig kong sabihin ay (Ooh)\nHindi ko kaya nang wala ka (Ooh)\nNahihirapang makalaya (Ooh)\nPapa'no pa makakaalis (Ooh)\nKung araw-araw ka na lang namimiss? (Ooh)\nAla-ala mo'y nandito pa rin (Ooh)\nKahit na ika'y umalis",
+        "'Di ko maiwasan na pagtakpan\nPilitin na ngumiti kahit nasasaktan\nNagpapakalasing para naman gumaan (Ah)\nBigat na nararamdaman\nKasalanan ko ring naging alipin ako\nUmaasa pa rin ako sa pagbalik mo\nNagawa ko na rin ang lahat\nAng kaso, balewala lang sa 'yo, woah",
+        "Ilang taon na rin ang dumaan\nDapat ka nang burahin, ang kaso 'di magawang kalimutan at iwan ating nakaraan\nPalagi kong binabalikan",
+        "Ang ibig kong sabihin ay (Ooh)\nHindi ko kaya nang wala ka (Ooh)\nNahihirapang makalaya (Ooh)\nPapa'no pa makakaalis (Ooh)\nKung araw-araw ka na lang namimiss? (Ooh)\nAla-ala mo'y nandito pa rin (Ooh)\nKahit na ika'y umalis",
+        "Kahit na, kahit na ika'y umalis\nLagi ka, lagi ka pa ring namimiss\nKahit na, kahit na ika'y umalis\nLagi ka, lagi ka pa ring namimiss\nKahit na, kahit na ika'y umalis (Ah)\nLagi ka, lagi ka pa ring namimiss (Ah)\nKahit na, kahit na ika'y umalis\nLagi ka, lagi ka pa ring namimiss",
+        "Papa'no pa makakaalis (Ooh)\nKung araw-araw ka na lang namimiss? (Ooh)\nAla-ala mo'y nandito pa rin (Ooh)\nKahit na ika'y umalis",
+      ],
       icon: "assets/daisy.svg",
       label: "a flower",
       title: "A flower for you",
@@ -229,6 +250,17 @@ const CONTENT = {
     {
       id: "heart",
       song: "assets/music/heart-i-guess-im-in-love.mp3",
+      songName: "I Guess I'm In Love · Clinton Kane",
+      lyrics: [
+        "Oh, I'm obsessed\nWith the way your head is layin' on my chest\nHow you love the things I hate about myself that no one knows\nBut with you, I see hope again\nOh, I'm a mess\nWhen I overthink the little things in my head\nYou seem to always help me catch my breath\nBut then I lose it again\nWhen I look at you, that's the end",
+        "And why do I get so nervous when I look into your eyes?\nButterflies can't stop me fallin' for you",
+        "And darling, this is more than anything I felt before\nYou're everything that I want\nBut I didn't think I'd find\nSomeone who was worth the wait\nOf all the years of my heartbreak\nBut I know now I found the one I love",
+        "And I love the way\nYou can never find the right things to say\nAnd you can't sit still an hour in a day\nI'm so in love, let's run away because us is enough",
+        "And why do I get so nervous when I look into your eyes?\nAnd butterflies can't stop me fallin' for you",
+        "And darling, this is more than anything I felt before\nYou're everything that I want\nBut I didn't think I'd find\nSomeone who was worth the wait\nOf all the years of my heartbreak\nBut I know now I found the one",
+        "Come close, let me be home for anything\nGood or bad, I know it's worth it, woah, ooh-woah",
+        "And darling, this is more than anything I felt before\nYou're everything that I want\nBut I didn't think I'd find\nSomeone who was worth the wait\nOf all the years of my heartbreak\nBut I know now I found the one I love",
+      ],
       icon: "assets/heart.svg",
       label: "my heart",
       title: "My heart",
@@ -295,6 +327,7 @@ const CONTENT = {
   // The lyrics fall one line at a time, spread evenly over that time.
   closedMusic: {
     file: "assets/music/kung-ayaw-mo-na-sa-akin.mp3",
+    name: "Kung Ayaw · Jan Roberts",
     volume: 0.6,
     stopAt: 58,
     lyrics: [
@@ -578,6 +611,7 @@ const music = {
     this.audio.muted = !sound.enabled;
     // Must run straight from her tap, or phones refuse to play. A missing file is ignored.
     this.audio.play().catch(() => {});
+    showNowPlaying($("#closed-playing"), cfg.name);
     this.startRain();
   },
   // Fades the song out over its last 2 seconds, then stops it at stopAt.
@@ -586,6 +620,7 @@ const music = {
     const left = cfg.stopAt - this.audio.currentTime;
     if (left <= 0) {
       this.audio.pause();
+      $("#closed-playing").classList.add("is-paused");
     } else if (left < 2) {
       this.audio.volume = Math.max(0, cfg.volume * (left / 2));
     }
@@ -598,6 +633,7 @@ const music = {
   },
   sync() {
     if (this.audio) this.audio.muted = !sound.enabled;
+    $("#closed-playing").classList.toggle("is-muted", !sound.enabled);
   },
   // One line every few seconds, evenly spread over the length of the song part.
   startRain() {
@@ -618,22 +654,38 @@ const music = {
   },
 };
 
+// The little "now playing" bar. Bars dance while the song plays, and stop when it ends.
+function showNowPlaying(box, name) {
+  box.replaceChildren(
+    el("span", "eq"),
+    el("span", "now-playing-name", `Now playing: ${name}`)
+  );
+  box.firstChild.append(el("i"), el("i"), el("i"));
+  box.classList.remove("is-paused", "is-muted");
+  box.classList.toggle("is-muted", !sound.enabled);
+  box.hidden = false;
+}
+
 // A song for the little gifts: plays while the pop-up is open, stops when it closes.
 const giftSong = {
   audio: null,
-  play(file) {
+  play(file, name) {
     this.stop();
     this.audio = new Audio(file);
     this.audio.volume = 0.6;
     this.audio.muted = !sound.enabled;
+    if (name) showNowPlaying($("#now-playing"), name);
+    this.audio.addEventListener("ended", () => $("#now-playing").classList.add("is-paused"));
     // Started straight from her tap, or phones won't allow it. A missing file is ignored.
     this.audio.play().catch(() => {});
   },
   stop() {
     if (this.audio) { this.audio.pause(); this.audio = null; }
+    $("#now-playing").hidden = true;
   },
   sync() {
     if (this.audio) this.audio.muted = !sound.enabled;
+    $("#now-playing").classList.toggle("is-muted", !sound.enabled);
   },
 };
 
@@ -1047,7 +1099,7 @@ async function openNote(note, button) {
   state.busy = true;
   activeButton = button;
 
-  if (note.song) giftSong.play(note.song);
+  if (note.song) giftSong.play(note.song, note.songName || "a song for you");
   sound.tap();
   replayAnimation(button, "is-tapped");
   await wait(220);
@@ -1058,6 +1110,9 @@ async function openNote(note, button) {
   image.classList.toggle("is-drawing", !note.photo);
   $("#note-title").textContent = note.title;
   fillParagraphs($("#note-body"), note.paragraphs, 280, 320);
+  const lyrics = $("#note-lyrics");
+  lyrics.replaceChildren(...(note.lyrics || []).map((stanza) => el("p", "", stanza)));
+  lyrics.hidden = !note.lyrics;
 
   dialog.classList.remove("is-closing");
   dialog.showModal();

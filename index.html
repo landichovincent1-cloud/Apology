@@ -15,8 +15,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
 
   <!-- Raise the number after ?v= when you change these files, so browsers fetch the new copies. -->
-  <link rel="stylesheet" href="style.css?v=12">
-  <script src="script.js?v=52" defer></script>
+  <link rel="stylesheet" href="style.css?v=13">
+  <script src="script.js?v=55" defer></script>
 </head>
 <body>
   <!--
@@ -190,6 +190,7 @@
         <img src="assets/bear.svg" alt="">
         <h2 tabindex="-1" data-text="answer.closedTitle"></h2>
         <p data-text="answer.closedText"></p>
+        <div class="now-playing" id="closed-playing" hidden></div>
         <button type="submit" class="delivery-send" data-text="answer.share"></button>
         <button type="button" class="delivery-copy" id="closed-copy" data-text="answer.copy"></button>
         <p class="delivery-status" id="closed-status" role="status"></p>
@@ -208,7 +209,9 @@
       <div class="note-scroll" id="note-scroll">
         <img class="note-image" id="note-image" alt="">
         <h3 id="note-title" tabindex="-1"></h3>
+        <div class="now-playing" id="now-playing" hidden></div>
         <div id="note-body"></div>
+        <div class="note-lyrics" id="note-lyrics" hidden></div>
         <button type="button" class="note-close" id="note-close" data-text="catalogue.close"></button>
       </div>
     </div>
