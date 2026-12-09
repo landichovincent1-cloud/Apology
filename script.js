@@ -491,7 +491,7 @@ function setupFloatingHearts() {
     for (let i = 0; i < 10; i++) {
       const heart = el("span", "floater", "♥");
       heart.style.left = `${(i * 37 + 6) % 94}%`;
-      heart.style.fontSize = `${12 + ((i * 7) % 16)}px`;
+      heart.style.fontSize = `${34 + ((i * 7) % 30)}px`;
       heart.style.animationDuration = `${11 + ((i * 3) % 9)}s`;
       heart.style.animationDelay = `${-i * 2.3}s`;
       floaters.push(heart);
@@ -501,7 +501,7 @@ function setupFloatingHearts() {
       bear.src = "assets/bear.svg";
       bear.alt = "";
       bear.style.left = `${(i * 53 + 14) % 90}%`;
-      bear.style.width = `${26 + ((i * 9) % 18)}px`;
+      bear.style.width = `${70 + ((i * 9) % 40)}px`;
       bear.style.animationDuration = `${15 + ((i * 4) % 10)}s`;
       bear.style.animationDelay = `${-i * 3.7}s`;
       floaters.push(bear);
@@ -687,39 +687,77 @@ function setupLetter() {
 /* --------------------------------------------------------------------------
    6b. Book: flip through the story, then the catalogue opens
    -------------------------------------------------------------------------- */
+// Splits a page's paragraphs over several book pages so nothing has to scroll.
+// Paragraphs are never cut in the middle. Every part keeps the same title.
+function splitForBook(page) {
+  const firstBudget = page.photo ? 300 : 360; // the first part also holds the picture
+  const nextBudget = 560;
+  const parts = [[]];
+  let used = 0;
+  page.paragraphs.forEach((paragraph) => {
+    const budget = parts.length === 1 ? firstBudget : nextBudget;
+    const current = parts[parts.length - 1];
+    if (current.length && used + paragraph.length > budget) {
+      parts.push([paragraph]);
+      used = paragraph.length;
+    } else {
+      current.push(paragraph);
+      used += paragraph.length;
+    }
+  });
+  return parts;
+}
+
 function setupBook() {
   const text = CONTENT.book;
   const book = $("#book");
   const pages = CONTENT.pages;
 
-  const leafInner = (extra) => {
+  // One turning sheet: a front (what she reads) and a back (seen while it swings over).
+  const sheet = (extra) => {
     const leaf = el("div", "leaf");
+    const front = el("div", "leaf-face leaf-front");
     const inner = el("div", `leaf-inner ${extra || ""}`.trim());
-    leaf.append(inner);
+    const back = el("div", "leaf-face leaf-back");
+    const backImg = el("img");
+    backImg.src = "assets/daisy.svg";
+    backImg.alt = "";
+    back.append(backImg);
+    front.append(inner);
+    leaf.append(front, back);
     return { leaf, inner };
   };
 
-  // Cover, then one page per story page, then the end page with the button.
-  const cover = leafInner("leaf-cover");
+  const cover = sheet("leaf-cover");
   const coverImg = el("img");
   coverImg.src = "assets/bear.svg";
   coverImg.alt = "";
   cover.inner.append(coverImg, el("h2", "", text.coverTitle), el("p", "subtitle", text.coverText));
 
-  const storyLeaves = pages.map((page, i) => {
-    const { leaf, inner } = leafInner();
-    const number = `${CONTENT.catalogue.itemNumber} ${String(i + 1).padStart(2, "0")}`;
-    const img = el("img", page.photo ? "leaf-photo" : "leaf-drawing");
-    img.src = page.photo || page.icon;
-    img.alt = page.photo ? page.title : "";
-    if (page.focus) img.style.objectPosition = page.focus;
-    const body = el("div", "leaf-text");
-    body.append(...page.paragraphs.map((p) => el("p", "", p)));
-    inner.append(el("span", "leaf-number", number), img, el("h3", "", page.title), body);
-    return leaf;
+  // Long pages become two or more sheets with the same title.
+  const storyLeaves = [];
+  pages.forEach((page, i) => {
+    const parts = splitForBook(page);
+    parts.forEach((paragraphs, partIndex) => {
+      const { leaf, inner } = sheet();
+      const number = `${CONTENT.catalogue.itemNumber} ${String(i + 1).padStart(2, "0")}`;
+      const tag = parts.length > 1 ? `${number} · ${partIndex + 1}/${parts.length}` : number;
+      inner.append(el("span", "leaf-number", tag));
+      if (partIndex === 0) {
+        const img = el("img", page.photo ? "leaf-photo" : "leaf-drawing");
+        img.src = page.photo || page.icon;
+        img.alt = page.photo ? page.title : "";
+        if (page.focus) img.style.objectPosition = page.focus;
+        inner.append(img);
+      }
+      const body = el("div", "leaf-text");
+      body.append(...paragraphs.map((p) => el("p", "", p)));
+      inner.append(el("h3", "", page.title), body);
+      storyLeaves.push(leaf);
+    });
   });
 
-  const end = leafInner("leaf-end");
+  const end = sheet("leaf-end");
   const endImg = el("img");
   endImg.src = "assets/tulips.svg";
   endImg.alt = "";
@@ -737,43 +775,50 @@ function setupBook() {
     leaves.forEach((leaf, i) => {
       const flipped = i < current;
       leaf.classList.toggle("is-flipped", flipped);
-      leaf.style.zIndex = flipped ? i : leaves.length - i;
+      // The sheet being turned stays on top while it swings.
+      leaf.style.zIndex = flipped ? leaves.length + i : leaves.length - i;
       leaf.inert = i !== current;
     });
     $("#book-prev").disabled = current === 0;
     $("#book-next").disabled = current === leaves.length - 1;
-    const onStory = current >= 1 && current <= pages.length;
+    const onStory = current >= 1 && current <= storyLeaves.length;
     $("#book-count").textContent = onStory
-      ? text.count.replace("{n}", current).replace("{total}", pages.length)
+      ? text.count.replace("{n}", current).replace("{total}", storyLeaves.length)
       : "";
-    leaves[current].querySelector(".leaf-inner").scrollTop = 0;
   }
 
   function turn(direction) {
-    if (Date.now() - lastTurn < 550) return;
+    if (Date.now() - lastTurn < 900) return;
     const next = current + direction;
     if (next < 0 || next >= leaves.length) return;
     lastTurn = Date.now();
+    // Going back: the sheet that comes back must be on top before it swings.
+    if (direction < 0) leaves[next].style.zIndex = leaves.length * 3;
     current = next;
-    sound.paper(0.35);
+    sound.paper(0.5);
     render();
+    if (direction < 0) leaves[next].style.zIndex = leaves.length * 3;
   }
 
   $("#book-next").addEventListener("click", () => turn(1));
   $("#book-prev").addEventListener("click", () => turn(-1));
 
-  // Swipe left for the next page, right to go back.
+  // Swipe left for the next page, right to go back. Works with a finger or a mouse.
   let startX = null;
   let startY = 0;
-  book.addEventListener("pointerdown", (event) => { startX = event.clientX; startY = event.clientY; });
-  book.addEventListener("pointerup", (event) => {
+  const begin = (x, y) => { startX = x; startY = y; };
+  const finish = (x, y) => {
     if (startX === null) return;
-    const dx = event.clientX - startX;
-    const dy = event.clientY - startY;
+    const dx = x - startX;
+    const dy = y - startY;
     startX = null;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) turn(dx < 0 ? 1 : -1);
-  });
-  book.addEventListener("pointercancel", () => { startX = null; });
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) turn(dx < 0 ? 1 : -1);
+  };
+  book.addEventListener("touchstart", (e) => begin(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+  book.addEventListener("touchend", (e) => finish(e.changedTouches[0].clientX, e.changedTouches[0].clientY), { passive: true });
+  book.addEventListener("touchcancel", () => { startX = null; }, { passive: true });
+  book.addEventListener("mousedown", (e) => begin(e.clientX, e.clientY));
+  book.addEventListener("mouseup", (e) => finish(e.clientX, e.clientY));
 
   document.addEventListener("keydown", (event) => {
     if (screen("book").hidden) return;
