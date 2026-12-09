@@ -158,7 +158,8 @@ const CONTENT = {
     },
     {
       id: "me",
-      icon: "assets/bear-hug.svg",
+      photo: "assets/photos/him.jpg",
+      focus: "55% 40%",
       important: true,
       label: "That's me",
       title: "That's me, behind my smile",
@@ -189,7 +190,8 @@ const CONTENT = {
     },
     {
       id: "promise",
-      icon: "assets/tulips.svg",
+      photo: "assets/photos/her-smile.jpg",
+      focus: "50% 40%",
       important: true,
       label: "My honest thoughts",
       title: "My honest thoughts at last",
