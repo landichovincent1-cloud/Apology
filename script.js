@@ -139,7 +139,8 @@ const CONTENT = {
     },
     {
       id: "facts",
-      icon: "assets/bear.svg",
+      photo: "assets/photos/him-2.jpg",
+      focus: "30% 40%",
       important: true,
       label: "About me",
       title: "The things you asked",
