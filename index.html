@@ -16,7 +16,7 @@
 
   <!-- Raise the number after ?v= when you change these files, so browsers fetch the new copies. -->
   <link rel="stylesheet" href="style.css?v=16">
-  <script src="script.js?v=61" defer></script>
+  <script src="script.js?v=62" defer></script>
 </head>
 <body>
   <!--
@@ -152,6 +152,7 @@
           <button type="button" class="answer-no" id="answer-no" aria-pressed="false" data-text="answer.no"></button>
         </div>
         <form class="answer-form" id="answer-form" hidden>
+          <div class="now-playing" id="accept-playing" hidden></div>
           <p class="answer-reply" id="answer-reply" role="status"></p>
           <button type="submit" class="delivery-send" data-text="answer.share"></button>
           <button type="button" class="delivery-copy" id="answer-copy" data-text="answer.copy"></button>

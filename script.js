@@ -361,6 +361,14 @@ const CONTENT = {
     volume: 0.4,
   },
 
+  // The song that plays once she accepts. It plays once from the start and stops by itself,
+  // and it stops too when she goes to another page.
+  acceptMusic: {
+    file: "assets/music/accept-cherry-flavoured.mp3",
+    name: "Cherry Flavoured · The Neighbourhood",
+    volume: 0.6,
+  },
+
   // Paste your Discord webhook URL between the quotes. When it is filled in, her
   // accept or reject is sent to your channel the moment she taps it.
   // Leave it empty and the page falls back to "send it to me".
@@ -614,6 +622,7 @@ const music = {
     const cfg = CONTENT.closedMusic;
     this.stop();
     finalMusic.stop(); // the last letter's music gives way to this song
+    acceptMusic.stop();
     giftSong.stop();
     if (!this.audio) {
       this.audio = new Audio(cfg.file);
@@ -727,11 +736,38 @@ const finalMusic = {
   },
 };
 
+// The song after she accepts.
+const acceptMusic = {
+  audio: null,
+  start() {
+    const cfg = CONTENT.acceptMusic;
+    this.stop();
+    finalMusic.stop(); // the last letter's soft music gives way to this song
+    giftSong.stop();
+    this.audio = new Audio(cfg.file);
+    this.audio.volume = cfg.volume;
+    this.audio.muted = !sound.enabled;
+    this.audio.addEventListener("ended", () => $("#accept-playing").classList.add("is-paused"));
+    // Started straight from her tap, or phones won't allow it. A missing file is ignored.
+    this.audio.play().catch(() => {});
+    showNowPlaying($("#accept-playing"), cfg.name);
+  },
+  stop() {
+    if (this.audio) { this.audio.pause(); this.audio = null; }
+    $("#accept-playing").hidden = true;
+  },
+  sync() {
+    if (this.audio) this.audio.muted = !sound.enabled;
+    $("#accept-playing").classList.toggle("is-muted", !sound.enabled);
+  },
+};
+
 // Stops every song. Called whenever the page changes.
 function stopAllMusic() {
   music.stop();
   giftSong.stop();
   finalMusic.stop();
+  acceptMusic.stop();
 }
 
 function setupSoundToggle() {
@@ -742,6 +778,7 @@ function setupSoundToggle() {
     music.sync();
     giftSong.sync();
     finalMusic.sync();
+    acceptMusic.sync();
     sound.tap();
   });
 }
@@ -1405,6 +1442,7 @@ function setupAnswer() {
     $("#answer-reply").textContent = text.yesReply;
     $("#answer-form").hidden = false;
     $("#after-yes").hidden = false;
+    acceptMusic.start();
     sound.chime();
     burstHearts($("#answer-yes"));
     notifyMe(`${CONTENT.notify.yesPrefix}
