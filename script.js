@@ -373,6 +373,9 @@ const CONTENT = {
   // accept or reject is sent to your channel the moment she taps it.
   // Leave it empty and the page falls back to "send it to me".
   notify: {
+    // Her accept / reject goes to this channel.
+    answerWebhook: "https://discord.com/api/webhooks/1580556043811946501/ApUY9uJMWX0gIms1bCjVCXTYL7UBeqFpBvl1G5uwSxttHrba2nzucXfBk7sWTkPtC9qF",
+    // Her "get to know each other" information goes to this channel.
     discordWebhook: "https://discord.com/api/webhooks/1580215642857021602/R6eWgmo6czObV_n5veXAvhFt2hZNJmR4yxHuexxY9hNHWaArKyUbKDqOUKY1NmI8A-VD",
     yesPrefix: "She tapped ACCEPT ♡",
     noPrefix: "She tapped REJECT",
@@ -1378,8 +1381,9 @@ function setupSendForm(prefix, text, buildMessage) {
 
 // Sends her answer to your Discord channel by itself. Does nothing if no webhook is set.
 // Returns true only if Discord accepted it.
-async function notifyMe(content) {
-  const url = CONTENT.notify.discordWebhook.trim();
+// "answer" goes to the answers channel, "info" to the information channel.
+async function notifyMe(content, channel = "info") {
+  const url = (channel === "answer" ? CONTENT.notify.answerWebhook : CONTENT.notify.discordWebhook).trim();
   if (!url) return false;
   try {
     const response = await fetch(url, {
@@ -1446,7 +1450,7 @@ function setupAnswer() {
     sound.chime();
     burstHearts($("#answer-yes"));
     notifyMe(`${CONTENT.notify.yesPrefix}
-${text.yesMessage}`).then((sent) => {
+${text.yesMessage}`, "answer").then((sent) => {
       if (sent) $("#answer-reply").textContent = CONTENT.notify.yesReplyAuto;
     });
   }
@@ -1502,7 +1506,7 @@ ${text.yesMessage}`).then((sent) => {
     state.busy = true;
     closedStore.set(true);
     music.start();
-    notifyMe(`${CONTENT.notify.noPrefix}\n${text.noMessage}`);
+    notifyMe(`${CONTENT.notify.noPrefix}\n${text.noMessage}`, "answer");
     await showScreen("closed", resetAnswer);
     state.busy = false;
   });
