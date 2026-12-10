@@ -887,7 +887,7 @@ main { width: 100%; }
 
 /* ---------- Book: flip through the story before the catalogue ---------- */
 .book-screen { justify-content: flex-start; gap: 14px; }
-.book { position: relative; width: min(100%, 400px); height: min(68svh, 600px); perspective: 1200px; touch-action: pan-y; } /* pan-y: up/down scrolls the page, left/right swipes turn it */
+.book { position: relative; width: min(100%, 400px); height: clamp(420px, calc(100svh - 200px), 680px); perspective: 1200px; touch-action: pan-y; } /* pan-y: up/down scrolls the page, left/right swipes turn it */
 /* One sheet. It swings over like a real page, showing its back while it turns. */
 .leaf {
   position: absolute;
@@ -933,14 +933,19 @@ main { width: 100%; }
   transition: opacity 0.55s ease;
 }
 .leaf.is-flipped .leaf-front::after { opacity: 1; }
-.leaf-back { transform: rotateY(180deg); display: grid; place-items: center; background-color: #fbe4e2; }
+.leaf-back { pointer-events: none; transform: rotateY(180deg); display: grid; place-items: center; background-color: #fbe4e2; }
 .leaf-back img { width: 46%; opacity: 0.35; }
 .leaf-back::before { inset: 0 0 0 auto; transform: scaleX(-1); }
 .leaf-inner {
   touch-action: pan-y;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pink-deep) transparent;
   position: absolute;
   inset: 0;
-  overflow-y: auto;
+  overflow-y: scroll; /* always scrollable, in case a page has more text than fits */
   padding: 20px 22px 24px 30px;
   text-align: center;
   display: flex;
@@ -949,11 +954,12 @@ main { width: 100%; }
   gap: 10px;
 }
 .leaf-number { font-family: var(--font-hand); font-size: 1.3rem; color: var(--text-soft); line-height: 1; }
-.leaf-photo { width: 100%; height: clamp(110px, 22svh, 170px); object-fit: cover; border-radius: 10px; border: 4px solid var(--white); box-shadow: var(--shadow-small); flex: none; }
+.leaf-photo { width: 100%; height: clamp(100px, 18svh, 150px); object-fit: cover; border-radius: 10px; border: 4px solid var(--white); box-shadow: var(--shadow-small); flex: none; }
 .leaf-drawing { width: 84px; height: 84px; object-fit: contain; flex: none; }
 .leaf h3 { font-size: 1.8rem; }
 .leaf-text { display: flex; flex-direction: column; gap: 0.7em; font-size: 1rem; line-height: 1.6; }
-.leaf-cover, .leaf-end { justify-content: center; }
+.leaf-cover > :first-child, .leaf-end > :first-child { margin-top: auto; }
+.leaf-cover > :last-child, .leaf-end > :last-child { margin-bottom: auto; } /* centers without cutting off the top when the page is short */
 .leaf-cover h2, .leaf-end h2 { font-size: clamp(2.4rem, 11vw, 3.2rem); }
 .leaf-cover img, .leaf-end img { width: 110px; }
 .leaf-open {
@@ -1082,3 +1088,19 @@ main { width: 100%; }
   50% { transform: translateY(-6px); }
 }
 @media (prefers-reduced-motion: reduce) { .extra img { animation: none; } }
+
+/* Tip shown while a book page has more text below */
+.leaf-more {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 0 6px;
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  color: var(--rose);
+  background: linear-gradient(180deg, transparent, var(--cream) 70%);
+  pointer-events: none;
+  z-index: 2;
+}

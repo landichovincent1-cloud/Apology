@@ -905,8 +905,8 @@ function setupLetter() {
 // Splits a page's paragraphs over several book pages so nothing has to scroll.
 // Paragraphs are never cut in the middle. Every part keeps the same title.
 function splitForBook(page) {
-  const firstBudget = page.photo ? 300 : 360; // the first part also holds the picture
-  const nextBudget = 560;
+  const firstBudget = page.photo ? 240 : 300; // the first part also holds the picture
+  const nextBudget = 440;
   const parts = [[]];
   let used = 0;
   page.paragraphs.forEach((paragraph) => {
@@ -938,7 +938,13 @@ function setupBook() {
     backImg.src = "assets/daisy.svg";
     backImg.alt = "";
     back.append(backImg);
-    front.append(inner);
+    const more = el("span", "leaf-more", "scroll down ↓");
+    more.hidden = true;
+    front.append(inner, more);
+    // Shows a small "scroll down" tip while there is more text below.
+    const check = () => { more.hidden = !(inner.scrollHeight > inner.clientHeight + inner.scrollTop + 12); };
+    inner.addEventListener("scroll", check, { passive: true });
+    leaf.refreshMore = check;
     leaf.append(front, back);
     return { leaf, inner };
   };
@@ -994,6 +1000,7 @@ function setupBook() {
       leaf.style.zIndex = flipped ? leaves.length + i : leaves.length - i;
       leaf.inert = i !== current;
     });
+    leaves.forEach((leaf, i) => { if (i === current && leaf.refreshMore) setTimeout(leaf.refreshMore, 50); });
     $("#book-prev").disabled = current === 0;
     $("#book-next").disabled = current === leaves.length - 1;
     const onStory = current >= 1 && current <= storyLeaves.length;
