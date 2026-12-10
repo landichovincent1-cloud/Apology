@@ -352,6 +352,14 @@ const CONTENT = {
     ],
   },
 
+  // Soft background music for the last letter. It loops while she reads, and every song
+  // stops as soon as the page changes.
+  finalMusic: {
+    file: "assets/music/final-letter.m4a",
+    name: "romantic strum",
+    volume: 0.4,
+  },
+
   // Paste your Discord webhook URL between the quotes. When it is filled in, her
   // accept or reject is sent to your channel the moment she taps it.
   // Leave it empty and the page falls back to "send it to me".
@@ -604,6 +612,8 @@ const music = {
   start() {
     const cfg = CONTENT.closedMusic;
     this.stop();
+    finalMusic.stop(); // the last letter's music gives way to this song
+    giftSong.stop();
     if (!this.audio) {
       this.audio = new Audio(cfg.file);
       this.audio.addEventListener("timeupdate", () => this.watch());
@@ -692,6 +702,37 @@ const giftSong = {
   },
 };
 
+// Background music for the last letter.
+const finalMusic = {
+  audio: null,
+  start() {
+    const cfg = CONTENT.finalMusic;
+    this.stop();
+    this.audio = new Audio(cfg.file);
+    this.audio.loop = true;
+    this.audio.volume = cfg.volume;
+    this.audio.muted = !sound.enabled;
+    // Started straight from her tap, or phones won't allow it. A missing file is ignored.
+    this.audio.play().catch(() => {});
+    showNowPlaying($("#final-playing"), cfg.name);
+  },
+  stop() {
+    if (this.audio) { this.audio.pause(); this.audio = null; }
+    $("#final-playing").hidden = true;
+  },
+  sync() {
+    if (this.audio) this.audio.muted = !sound.enabled;
+    $("#final-playing").classList.toggle("is-muted", !sound.enabled);
+  },
+};
+
+// Stops every song. Called whenever the page changes.
+function stopAllMusic() {
+  music.stop();
+  giftSong.stop();
+  finalMusic.stop();
+}
+
 function setupSoundToggle() {
   const button = $("#sound-toggle");
   button.addEventListener("click", () => {
@@ -699,6 +740,7 @@ function setupSoundToggle() {
     button.setAttribute("aria-pressed", String(sound.enabled));
     music.sync();
     giftSong.sync();
+    finalMusic.sync();
     sound.tap();
   });
 }
@@ -712,6 +754,10 @@ const screen = (name) => document.querySelector(`[data-screen="${name}"]`);
 async function showScreen(name, prepare) {
   const current = document.querySelector(".screen:not([hidden])");
   const next = screen(name);
+
+  // New page, new mood: stop every song. The closing page and the last letter start
+  // their own song right from her tap, so those two are left alone.
+  if (name !== "closed" && name !== "final") stopAllMusic();
 
   current.classList.remove("is-active");
   await wait(450);
@@ -1209,6 +1255,8 @@ function setupFinal() {
   $("#final-envelope").addEventListener("click", async () => {
     if (state.busy) return;
     state.busy = true;
+    stopAllMusic();
+    finalMusic.start();
     sound.paper(0.45);
     $("#final-envelope").classList.remove("is-arriving");
     replayAnimation($("#final-envelope"), "is-tapped");
